@@ -2595,7 +2595,7 @@ W3.lst={bronze:1,silver:2,gold:3,platinum:5,legendary:7};
 
         <div style="background:var(--paper); border:2px solid var(--paper-darker); border-radius:16px; padding:16px; margin-bottom:14px;">
           <h5 style="margin:0 0 8px; color:var(--seal-dark);">✏️ Sửa Từ Trong List Đang Chọn</h5>
-          <p style="margin:0 0 10px; font-size:11px; color:var(--ink-soft); font-weight:600;">Chỉnh sửa Hán tự/Pinyin/Nghĩa, xóa bớt hoặc thêm từ mới vào List đã chọn ở trên (kể cả List vừa nhập từ CSV). Mọi thay đổi được lưu ngay lập tức.</p>
+          <p style="margin:0 0 10px; font-size:11px; color:var(--ink-soft); font-weight:600;">Chỉnh sửa Hán tự/Pinyin/Nghĩa, xóa bớt hoặc thêm từ mới vào List đã chọn ở trên (kể cả List vừa nhập từ CSV). Sửa xong bấm 💾 LƯU ở thanh vàng.</p>
           <div id="classtest-words-editor-warning"></div>
           <div id="classtest-words-editor-list" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px; max-height:340px; overflow-y:auto;"></div>
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:6px; align-items:center;">
@@ -2626,6 +2626,8 @@ W3.lst={bronze:1,silver:2,gold:3,platinum:5,legendary:7};
 
         <div style="background:var(--paper); border:2px solid var(--paper-darker); border-radius:16px; padding:16px;">
           <h5 style="margin:0 0 8px; color:var(--seal-dark);">📥 Bài Nộp (phiên hiện tại) · xếp theo thời gian làm bài, nhanh nhất lên đầu</h5>
+          <p style="font-size:12px; color:var(--ink-soft); margin:0 0 8px;">Bấm vào tên để xem bài của bạn đó.</p>
+          <button type="button" class="btn btn-outline" id="classtest-history-btn" style="margin-bottom:10px;">📂 Xem các buổi kiểm tra trước</button>
           <div id="classtest-submissions-list" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
       </div>
@@ -2854,7 +2856,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261229b"; /* [29/12 · v128] 🗂️ Lưu cấu hình gọn: CMS gom thay đổi bấm Lưu mới gửi, ghép thay vì ghi đè, không đổi thì không tải lại (cần SQL v128) + [28/12 · v127] 🏮 Chợ Tiên (cần SQL v127, thêm market3d.js) + [28/12 · v126] 🖼️ Ảnh 3D hỏng thì tự tải lại, boss hiện bóng trong lúc chờ (không cần SQL, không có file ảnh mới) + [27/12 · v125] 🏛️ Bán Thần Đài, 🦊 5 dạng Cửu Vĩ Hồ mỗi dạng một tính cách (cần sql_RIENG_web_v125 và pet3d2.js mới) + [27/12 · v124] 🦊 Cửu Vĩ Hồ 5 dạng, 🔮 Linh Châu, 🌈 Hợp Nhất Bán Thần (cần sql_RIENG_web_v124 và pet3d2.js mới) + [27/12 · v123] 🏹 Săn 10 thú truyền thuyết mới, ♻️ Tái Sinh thay Truyền Công, 📖 Bộ sưu tập thú (cần sql_RIENG_web_v123 và file ảnh mới pet3d2.js) + [27/12 · v122] 🌌 Thần Thú: thần quang từng bậc, 👑 Phong Thần, 🏛️ Thần Điện, 🙏 Ban Phúc, danh hiệu sưu tầm (cần sql_RIENG_web_v122 và file ảnh mới aura3d.js) + [27/12 · v121] 🐾 Linh Thú: 🔄 Truyền Công (con mới lên bằng cấp con cũ), ✨ mốc hào quang cấp 75, 100, 150, 200 (cần sql_RIENG_web_v121) + [27/12 · v120] ⛰️ Linh Mạch: 👹 tướng địch chiếm mỏ trống, 💰 cướp khoáng hoặc 🚩 chiếm mỏ, bị chiếm chỉ nghỉ 30 phút, ⛺ Mỏ Phụ (cần sql_RIENG_web_v120) + [27/12 · v119] 🤖 Phó Bản: gọi trợ chiến Tam Quốc lấp chỗ trống, ⏰ Giờ Vàng 20–21 giờ, lời mời hiện nhanh hơn (20 giây), viết lại dòng kỹ năng thú đi cùng đội Tướng (cần sql_RIENG_web_v119) + [26/12 · v118] sửa khung màu lem sau tướng Tam Quốc và ô Tinh luyện quặng + [26/12 · v117] phòng đang tìm người cũng tự hiện, đưa lên đầu sảnh (cần SQL v117) + [26/12 · v116] lời mời Phó Bản tự hiện ở mọi tab (cần SQL v116) + [26/12 · v115] Phó Bản: Thân Thiết, Mảnh Thẻ, Đang rảnh, link rủ, Vào nhanh (cần SQL v115) + [26/12 · v114] Phó Bản: nút Nhận thua, đánh xong được vào trận khác, báo lỗi máy chủ rõ ràng (cần SQL v114) + [25/12 · v113] chỉ số riêng từng linh thú: Máu, Công, Thủ, Tốc (cần SQL v113) + [25/12 · v112b] hết nháy bảng Lực Chiến trên iPhone + [25/12 · v112] mục Linh Thú riêng + bảng Lực Chiến (cần SQL v112) + [25/12 · v111] Phó Bản tổ đội (cần SQL v111 + file pb3d.js) + [25/12 · v110] chạm mỏ là thấy vì sao được bảo vệ, tới mấy giờ (cần SQL v110) + [25/12 · v109] Yêu Vương mạnh hơn, nổi giận, quà đến muộn (cần SQL v109) + [25/12 · v108] kỹ năng Thần Thú ghi rõ số, so với thú truyền thuyết, nút Xem chiêu (KHÔNG đổi SQL) + [25/12 · v107] 25 thú truyền thuyết có chiêu riêng khi cướp mỏ / Long Mạch, luật chơi viết lại đầy đủ (chạy sql_RIENG_web_v107) + [25/12 · v106] 7 thú truyền thuyết mới (18 → 25), mỏ hoạt động và cướp được cả đêm (chạy sql_RIENG_web_v106, cần web3d.js mới) + [25/12 · v105] 5 Thần Thú mới, 🌠 Thức tỉnh, 💞 Cặp duyên, 🧩 Tàng Bảo Đồ, 👹 Yêu Vương, 📜 Công thức ẩn (chạy sql_RIENG_web_v105, cần god3d.js mới + god3d2.js) + [25/12 · v104] 🌌 Thượng Cổ Thần Thú + 🔥 Lò Luyện + 🏡 Động Phủ (chạy sql_RIENG_web_v104_than_thu.sql, cần file god3d.js) + [24/12 · v103] ⛏️ Đào Hầm + 🥚 Trứng Linh Thú trong tab Linh Mạch (chạy sql_RIENG_web_v103_dao_ham_trung.sql, cần file dig3d.js) + [24/12 · v102] ✨ Trận pet mới: sân đấu 3D, cắt cảnh tuyệt chiêu, kỹ xảo theo hệ (cần mine3d.js mới, không đổi SQL) + [24/12 · v101] 🐾 Cướp mỏ + Long Mạch: chỉ linh thú đánh nhau, chọn 4 thú, khắc hệ, không hòa (chạy sql_RIENG_web_v101_linh_mach.sql) + [v100] ⚡ Nút Cấu hình hiển thị (Tự động / Đẹp nhất / Cân bằng / Siêu mượt), sửa giật trên iPhone, không đổi SQL + [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v101_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261229c"; /* [29/12 · v129] 📝 Bài nộp Kiểm Tra Trên Lớp ra bảng riêng, thầy xem lại được bài các buổi cũ (cần SQL v129) + [29/12 · v128] 🗂️ Lưu cấu hình gọn: CMS gom thay đổi bấm Lưu mới gửi, ghép thay vì ghi đè, không đổi thì không tải lại (cần SQL v128) + [28/12 · v127] 🏮 Chợ Tiên (cần SQL v127, thêm market3d.js) + [28/12 · v126] 🖼️ Ảnh 3D hỏng thì tự tải lại, boss hiện bóng trong lúc chờ (không cần SQL, không có file ảnh mới) + [27/12 · v125] 🏛️ Bán Thần Đài, 🦊 5 dạng Cửu Vĩ Hồ mỗi dạng một tính cách (cần sql_RIENG_web_v125 và pet3d2.js mới) + [27/12 · v124] 🦊 Cửu Vĩ Hồ 5 dạng, 🔮 Linh Châu, 🌈 Hợp Nhất Bán Thần (cần sql_RIENG_web_v124 và pet3d2.js mới) + [27/12 · v123] 🏹 Săn 10 thú truyền thuyết mới, ♻️ Tái Sinh thay Truyền Công, 📖 Bộ sưu tập thú (cần sql_RIENG_web_v123 và file ảnh mới pet3d2.js) + [27/12 · v122] 🌌 Thần Thú: thần quang từng bậc, 👑 Phong Thần, 🏛️ Thần Điện, 🙏 Ban Phúc, danh hiệu sưu tầm (cần sql_RIENG_web_v122 và file ảnh mới aura3d.js) + [27/12 · v121] 🐾 Linh Thú: 🔄 Truyền Công (con mới lên bằng cấp con cũ), ✨ mốc hào quang cấp 75, 100, 150, 200 (cần sql_RIENG_web_v121) + [27/12 · v120] ⛰️ Linh Mạch: 👹 tướng địch chiếm mỏ trống, 💰 cướp khoáng hoặc 🚩 chiếm mỏ, bị chiếm chỉ nghỉ 30 phút, ⛺ Mỏ Phụ (cần sql_RIENG_web_v120) + [27/12 · v119] 🤖 Phó Bản: gọi trợ chiến Tam Quốc lấp chỗ trống, ⏰ Giờ Vàng 20–21 giờ, lời mời hiện nhanh hơn (20 giây), viết lại dòng kỹ năng thú đi cùng đội Tướng (cần sql_RIENG_web_v119) + [26/12 · v118] sửa khung màu lem sau tướng Tam Quốc và ô Tinh luyện quặng + [26/12 · v117] phòng đang tìm người cũng tự hiện, đưa lên đầu sảnh (cần SQL v117) + [26/12 · v116] lời mời Phó Bản tự hiện ở mọi tab (cần SQL v116) + [26/12 · v115] Phó Bản: Thân Thiết, Mảnh Thẻ, Đang rảnh, link rủ, Vào nhanh (cần SQL v115) + [26/12 · v114] Phó Bản: nút Nhận thua, đánh xong được vào trận khác, báo lỗi máy chủ rõ ràng (cần SQL v114) + [25/12 · v113] chỉ số riêng từng linh thú: Máu, Công, Thủ, Tốc (cần SQL v113) + [25/12 · v112b] hết nháy bảng Lực Chiến trên iPhone + [25/12 · v112] mục Linh Thú riêng + bảng Lực Chiến (cần SQL v112) + [25/12 · v111] Phó Bản tổ đội (cần SQL v111 + file pb3d.js) + [25/12 · v110] chạm mỏ là thấy vì sao được bảo vệ, tới mấy giờ (cần SQL v110) + [25/12 · v109] Yêu Vương mạnh hơn, nổi giận, quà đến muộn (cần SQL v109) + [25/12 · v108] kỹ năng Thần Thú ghi rõ số, so với thú truyền thuyết, nút Xem chiêu (KHÔNG đổi SQL) + [25/12 · v107] 25 thú truyền thuyết có chiêu riêng khi cướp mỏ / Long Mạch, luật chơi viết lại đầy đủ (chạy sql_RIENG_web_v107) + [25/12 · v106] 7 thú truyền thuyết mới (18 → 25), mỏ hoạt động và cướp được cả đêm (chạy sql_RIENG_web_v106, cần web3d.js mới) + [25/12 · v105] 5 Thần Thú mới, 🌠 Thức tỉnh, 💞 Cặp duyên, 🧩 Tàng Bảo Đồ, 👹 Yêu Vương, 📜 Công thức ẩn (chạy sql_RIENG_web_v105, cần god3d.js mới + god3d2.js) + [25/12 · v104] 🌌 Thượng Cổ Thần Thú + 🔥 Lò Luyện + 🏡 Động Phủ (chạy sql_RIENG_web_v104_than_thu.sql, cần file god3d.js) + [24/12 · v103] ⛏️ Đào Hầm + 🥚 Trứng Linh Thú trong tab Linh Mạch (chạy sql_RIENG_web_v103_dao_ham_trung.sql, cần file dig3d.js) + [24/12 · v102] ✨ Trận pet mới: sân đấu 3D, cắt cảnh tuyệt chiêu, kỹ xảo theo hệ (cần mine3d.js mới, không đổi SQL) + [24/12 · v101] 🐾 Cướp mỏ + Long Mạch: chỉ linh thú đánh nhau, chọn 4 thú, khắc hệ, không hòa (chạy sql_RIENG_web_v101_linh_mach.sql) + [v100] ⚡ Nút Cấu hình hiển thị (Tự động / Đẹp nhất / Cân bằng / Siêu mượt), sửa giật trên iPhone, không đổi SQL + [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v101_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -2915,6 +2917,7 @@ const SUPABASE_ACTIONS_ = {
   transfer_decoration: { fn: "transfer_decoration", params: { senderUsername: "p_sender_username", recipientUsername: "p_recipient_username", itemId: "p_item_id" } },
   get_shared_config: { fn: "get_shared_config", params: {} },
   save_shared_config: { fn: "save_shared_config", params: { config: "p_config" } },
+  save_config_v2: { fn: "save_config_v2", params: { config: "p_config" } },
   /* 01/10: cướp Trúc đi qua 1 RPC duy nhất có xác thực mật khẩu + hạn mức 5/ngày phía server */
   steal_bamboo: { fn: "steal_bamboo_p", params: { username: "p_username", password: "p_password", className: "p_class", target: "p_target" } },
   /* 01/10 (giảm egress): "dấu vân tay" nhẹ của tiến trình/roster/cấu hình — xem fetchSyncStamps_() */
@@ -3781,7 +3784,7 @@ function ensureClassTestDefaults(cData) {
     if (typeof list.createdAt !== "number") list.createdAt = 0;
     list.words.forEach(w => { if (w && typeof w.updatedAt !== "number") w.updatedAt = 0; });
   });
-  if (!Array.isArray(cData.classTest.submissions)) cData.classTest.submissions = [];
+  cData.classTest.submissions = []; /* [v129] bài nộp nằm ở bảng class_test_sub, xem ctCall_() */
 }
 
 function sanitizeState(s) {
@@ -4817,6 +4820,7 @@ async function syncProgressFromServer() {
 const SHARED_FIELDS = ["classes", "customTitle", "colorPaper", "colorInk", "colorJade", "bgImage", "announcement", "classFeeds", "classStealFeeds", "classGiftFeeds", "classCardFeeds", "classFarmFeeds", "bambooDebts"];
 
 function captureSharedConfig() {
+  ctStrip_(state.classes);
   const c = {};
   SHARED_FIELDS.forEach(f => { c[f] = state[f]; });
   return c;
@@ -4938,7 +4942,7 @@ function mergeClassTestListWords_(localList, remoteList) {
   });
   const words = Array.from(wordMap.values()).filter(w => {
     const delTs = deletedWordIds[w.id] || 0;
-    return (Number(w.updatedAt) || 0) > delTs;
+    return !delTs || (Number(w.updatedAt) || 0) > delTs; /* [v129] từ chưa từng bị xóa thì luôn giữ */
   });
   return { words, deletedWordIds };
 }
@@ -5053,6 +5057,7 @@ function mergeSharedClasses_(localClasses, remoteClasses) {
 
 function applySharedConfig(c) {
   if (!c) return;
+  try { if (ctStrip_(c.classes)) localStorage.setItem(CT_OLD_KEY_, "1"); else localStorage.removeItem(CT_OLD_KEY_); } catch (e) {}
   SHARED_FIELDS.forEach(f => {
     if (c[f] === undefined) return;
     if (f === "bambooDebts") {
@@ -5120,6 +5125,139 @@ function _showSharedConfigSyncWarn_(on) {
      lỡ tắt trang vào lại vẫn còn. Mở/đóng kiểm tra, xóa, thông báo, nợ trúc vẫn gọi pushSharedConfigNow() là lưu ngay.
    - Mở web: dấu nhận biết giống bản đã có trong máy thì dùng luôn, không tải lại (vẫn tải đầy đủ 1 lần mỗi 24 giờ).
    ========================================================= */
+/* =========================================================
+   📝 [v129 · 29/12] BÀI NỘP KIỂM TRA TRÊN LỚP Ở BẢNG RIÊNG (RPC ct_p)
+   Cấu hình dùng chung không còn chứa bài nộp. Học sinh chỉ giữ "mình đã nộp buổi nào".
+   Bài vừa nộp được cất trong máy trước, gửi tới khi máy chủ báo đã nhận mới bỏ.
+   ========================================================= */
+const CT_OUT_KEY_ = "zhCtOut_v1", CT_OLD_KEY_ = "zhCtOld_v1";
+let _ctMine_ = {}, _ctGv_ = {}, _ctFlushing_ = false, _ctOutTimer_ = null, _ctGvBusy_ = false, _cfgForce_ = false;
+function ctPw_() { try { const a = getLocalAccounts(), x = a[String(state.username || "").toLowerCase()] || a[state.username]; return (x && x.password) || null; } catch (e) { return null; } }
+async function ctCall_(act, o) {
+  if (!supabaseClient || !state.username) throw new Error("noctx");
+  const r = await supabaseClient.rpc("ct_p", Object.assign({ p_username: state.username, p_password: ctPw_(), p_class: state.currentClassName, p_act: act }, o || {}));
+  if (r.error) throw r.error;
+  try { _egressRecord_("ct_p", r.data); } catch (e) {}
+  return r.data;
+}
+function ctStrip_(classes) { /* bỏ bài nộp khỏi cấu hình; trả về true nếu có bài */
+  let had = false;
+  for (const k in classes || {}) { const t = classes[k] && classes[k].classTest; if (t && Array.isArray(t.submissions) && t.submissions.length) { t.submissions = []; had = true; } }
+  return had;
+}
+function ctOutRead_() { try { const a = JSON.parse(localStorage.getItem(CT_OUT_KEY_)); return Array.isArray(a) ? a : []; } catch (e) { return _ctOutMem_; } }
+let _ctOutMem_ = [];
+function ctOutWrite_(a) { _ctOutMem_ = a; try { localStorage.setItem(CT_OUT_KEY_, JSON.stringify(a)); } catch (e) { console.warn("Không cất được bài nộp vào máy:", e); } }
+function ctOutAll_() { const a = ctOutRead_(), ids = new Set(a.map(x => x.sub.id)); return a.concat(_ctOutMem_.filter(x => !ids.has(x.sub.id))); }
+function ctMe_() { return String(state.username || "").toLowerCase(); }
+function ctBox_() { const k = ctMe_() + "|" + state.currentClassName; return _ctMine_[k] || (_ctMine_[k] = { done: false, s: {} }); }
+function ctMySub_(sid) { /* bài của mình ở buổi này: đang chờ gửi, hoặc máy chủ đã nhận */
+  const w = ctOutAll_().find(x => x.u === ctMe_() && x.sub.sessionId === sid);
+  if (w) return { submittedAt: w.sub.submittedAt, autoSubmitted: w.sub.autoSubmitted, durationSeconds: w.sub.durationSeconds, wait: true };
+  const m = ctBox_().s[sid];
+  return m ? { submittedAt: m.at, autoSubmitted: m.auto, durationSeconds: m.d } : null;
+}
+function ctViewOn_() { const v = document.getElementById("view-classtest"); return !!(v && v.classList.contains("active")); }
+function ctCheckMine_() { /* hỏi máy chủ 1 lần: mình đã nộp buổi nào (phòng khi làm trên máy khác) */
+  const b = ctBox_();
+  if (b.done || b.busy) return;
+  b.busy = true;
+  ctCall_("mine").then(r => { if (r && r.ok) (r.mine || []).forEach(x => { b.s[x.s] = x; }); }).catch(() => {}).then(() => { b.busy = false; b.done = true; if (ctViewOn_()) renderClassTestStudent(); });
+}
+function ctSend_(sub, noti) {
+  ctOutWrite_(ctOutAll_().concat([{ u: ctMe_(), c: state.currentClassName, sub }]));
+  return ctFlush_(noti);
+}
+async function ctFlush_(noti) {
+  if (_ctFlushing_ || !state.username) return;
+  const me = ctMe_(), q = ctOutAll_().filter(x => x.u === me);
+  if (!q.length) return;
+  _ctFlushing_ = true; clearTimeout(_ctOutTimer_);
+  let fail = null, sent = 0;
+  for (const it of q) {
+    let r = null;
+    try { r = await ctCall_("add", { p_class: it.c, p_sub: it.sub }); } catch (e) { console.warn("Gửi bài kiểm tra:", e); }
+    if (r && r.ok) {
+      const k = me + "|" + it.c, b = _ctMine_[k] || (_ctMine_[k] = { done: false, s: {} });
+      b.s[it.sub.sessionId] = { at: it.sub.submittedAt, auto: it.sub.autoSubmitted, d: it.sub.durationSeconds };
+      ctOutWrite_(ctOutAll_().filter(x => x.sub.id !== it.sub.id)); sent++;
+    } else fail = (r && r.error) || "mang";
+  }
+  _ctFlushing_ = false;
+  if (sent && !fail && noti !== 0) showToast(noti ? "✅ Nộp bài kiểm tra thành công!" : "✅ Bài kiểm tra cất trong máy đã gửi xong!", "success");
+  if (fail) {
+    if (noti !== undefined) showToast(fail === "bad_auth" ? "📮 Bài đã cất trong máy. Bạn đăng xuất rồi đăng nhập lại để gửi bài nhé!" : "📮 Mạng yếu, bài đã cất trong máy và sẽ tự gửi lại. Đừng xóa dữ liệu web nhé!", "warning");
+    _ctOutTimer_ = setTimeout(() => ctFlush_(), 10000);
+  } else if (ctOutAll_().some(x => x.u === me)) ctFlush_(noti);
+  if (ctViewOn_()) { const a = getCurrentClassData().classTest.active; if (ctMySub_(a.sessionId)) renderClassTestStudent(); }
+}
+/* ---- Phía giáo viên ---- */
+function ctCmsOn_() { const d = document.getElementById("teacher-dashboard"), v = document.getElementById("view-teacher-lists"); return !!(d && d.style.display === "block" && v && v.classList.contains("active")); }
+function ctSubs_(sid) { const g = _ctGv_[state.currentClassName + "|" + sid]; return g ? g.subs : []; }
+function ctGvLoad_(force) {
+  const sid = getCurrentClassData().classTest.active.sessionId, k = state.currentClassName + "|" + sid;
+  if (!sid || !ctCmsOn_() || _ctGvBusy_ || (!force && _ctGv_[k] && Date.now() - _ctGv_[k].at < 15000)) return;
+  _ctGvBusy_ = true;
+  ctCall_("gv", { p_id: sid }).then(r => { _ctGv_[k] = { at: Date.now(), subs: (r && r.ok && r.subs) || (_ctGv_[k] || {}).subs || [], err: r && r.ok ? null : (r && r.error) || "loi" }; }, () => { _ctGv_[k] = { at: Date.now(), subs: (_ctGv_[k] || {}).subs || [], err: "mang" }; })
+    .then(() => { _ctGvBusy_ = false; renderClassTestStatus(); renderClassTestSubmissionsList(); });
+}
+setInterval(() => { /* đang có bài mở thì cập nhật số bài nộp mỗi 20 giây (vài KB) */
+  if (document.hidden || !ctCmsOn_()) return;
+  const a = getCurrentClassData().classTest.active; if (a.visible && !a.closed) ctGvLoad_();
+}, 20000);
+function ctErrTxt_(e) { return e === "bad_auth" ? "Tài khoản này chưa được quyền xem bài nộp." : "Chưa tải được danh sách bài nộp, kiểm tra mạng rồi thử lại."; }
+function ctRow_(s, medal) {
+  const has = typeof s.durationSeconds === "number";
+  return `<button type="button" class="ct-r" data-ct="${escapeHtml(s.id)}" data-nm="${escapeHtml(s.studentName)}"><span>${medal || ""}<strong>${escapeHtml(s.studentName)}</strong>${s.autoSubmitted ? ' · <span style="color:#B45309">tự động nộp</span>' : ""}</span><span class="ct-m">${has ? `<b>⏱ ${formatDurationVi(s.durationSeconds)}</b> ` : ""}${escapeHtml(s.submittedAt || "")} ›</span></button>`;
+}
+function ctSort_(a) { const v = s => typeof s.durationSeconds === "number" ? s.durationSeconds : Infinity; return a.slice().sort((x, y) => v(x) === v(y) ? 0 : v(x) - v(y)); }
+function ctModal_(title, html, back) {
+  let m = document.getElementById("ct-mo");
+  if (!m) { m = document.createElement("div"); m.id = "ct-mo"; document.body.appendChild(m); m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-x]")) m.remove(); }); }
+  m.innerHTML = `<div class="ct-bx"><div class="ct-hd">${back ? '<button type="button" data-b>‹ Quay lại</button>' : ""}<b>${title}</b><button type="button" data-x>Đóng</button></div><div class="ct-ct">${html}</div></div>`;
+  if (back) m.querySelector("[data-b]").onclick = back;
+  return m;
+}
+function ctNorm_(t) { return String(t || "").normalize("NFC").toLowerCase().replace(/[.!?()"'“”]/g, " ").replace(/\s+/g, " ").trim(); }
+function ctHit_(a) { const x = ctNorm_(a.studentAnswer); return !!x && (x === ctNorm_(a.correctMeaning) || String(a.correctMeaning || "").split(/[,;\/，；]/).some(p => ctNorm_(p) === x)); }
+async function ctOpen_(id, name, back) {
+  ctModal_(escapeHtml(name), '<div class="empty-note">Đang tải bài…</div>', back);
+  let r = null; try { r = await ctCall_("xem", { p_id: id }); } catch (e) {}
+  if (!document.getElementById("ct-mo")) return;
+  if (!r || !r.ok) return ctModal_(escapeHtml(name), `<div class="empty-note">${ctErrTxt_(r && r.error)}</div>`, back);
+  const an = r.answers || [], hit = an.filter(ctHit_).length, em = an.filter(a => !String(a.studentAnswer || "").trim()).length;
+  ctModal_(escapeHtml(name), `<p class="ct-n">${an.length} từ · <b style="color:#1a7f3c">${hit} khớp đáp án</b> · ${em} để trống · ${an.length - hit - em} cần thầy xem (viết khác đáp án, có thể vẫn đúng)</p>` +
+    an.map((a, i) => { const h = ctHit_(a), t = String(a.studentAnswer || "").trim(); return `<div class="ct-a ${h ? "ok" : t ? "" : "no"}"><span class="ct-z">${i + 1}. <b>${escapeHtml(a.hanzi || "")}</b> <i>${escapeHtml(a.pinyin || "")}</i></span><span>${t ? escapeHtml(t) : "(để trống)"}${h ? " ✓" : ""}</span>${h ? "" : `<small>Đáp án: ${escapeHtml(a.correctMeaning || "")}</small>`}</div>`; }).join(""), back);
+}
+async function ctHistory_() {
+  ctModal_("📂 Các buổi kiểm tra", '<div class="empty-note">Đang tải…</div>');
+  let r = null; try { r = await ctCall_("gv"); } catch (e) {}
+  if (!document.getElementById("ct-mo")) return;
+  if (!r || !r.ok) return ctModal_("📂 Các buổi kiểm tra", `<div class="empty-note">${ctErrTxt_(r && r.error)}</div>`);
+  const m = ctModal_("📂 Các buổi kiểm tra", r.list.length ? r.list.map((x, i) => `<button type="button" class="ct-r" data-i="${i}"><span><strong>${escapeHtml(x.name || "Bài kiểm tra")}</strong></span><span class="ct-m">${new Date(x.t * 1000).toLocaleDateString("vi-VN")} · <b>${x.n} bài</b> ›</span></button>`).join("") : '<div class="empty-note">Lớp này chưa có bài nộp nào.</div>');
+  m.querySelectorAll("[data-i]").forEach(b => { b.onclick = () => ctSession_(r.list[+b.dataset.i]); });
+}
+async function ctSession_(x) {
+  const t = escapeHtml(x.name || "Bài kiểm tra") + " · " + new Date(x.t * 1000).toLocaleDateString("vi-VN");
+  ctModal_(t, '<div class="empty-note">Đang tải…</div>', ctHistory_);
+  let r = null; try { r = await ctCall_("gv", { p_id: x.s }); } catch (e) {}
+  if (!document.getElementById("ct-mo")) return;
+  if (!r || !r.ok) return ctModal_(t, `<div class="empty-note">${ctErrTxt_(r && r.error)}</div>`, ctHistory_);
+  const m = ctModal_(t, ctSort_(r.subs).map(s => ctRow_(s)).join(""), ctHistory_);
+  m.querySelectorAll("[data-ct]").forEach(b => { b.onclick = () => ctOpen_(b.dataset.ct, b.dataset.nm, () => ctSession_(x)); });
+}
+document.addEventListener("click", e => {
+  const h = e.target.closest && e.target.closest("#classtest-history-btn"); if (h) return void ctHistory_();
+  const b = e.target.closest && e.target.closest("#classtest-submissions-list [data-ct]"); if (b) ctOpen_(b.dataset.ct, b.dataset.nm);
+});
+/* Cấu hình trên máy chủ còn kèm bài nộp cũ: thầy mở CMS thì lưu lại 1 lần cho gọn (máy chủ chép bài sang bảng riêng trước) */
+function ctSlim_() {
+  let old = false; try { old = !!localStorage.getItem(CT_OLD_KEY_); } catch (e) {}
+  if (!old || cfgDraftOn_() || _cfgSaving_ || !_sharedConfigServerKnown_) return;
+  _cfgForce_ = true;
+  pushSharedConfigNow().then(() => { showToast("🧹 Đã chuyển bài kiểm tra cũ sang bảng riêng, web nhẹ hơn rồi", "success"); }, () => {});
+}
+
 const CFG_META_KEY_ = "zhCfgMeta_v1", CFG_DRAFT_KEY_ = "zhCfgDraft_v1", CFG_FULL_EVERY_MS_ = 24 * 3600 * 1000;
 let _cfgChain_ = Promise.resolve(), _cfgSaving_ = 0, _cfgDraftN_ = 0, _cfgFullAt_ = 0;
 
@@ -5325,7 +5463,7 @@ async function cfgSaveOnce_() {
     }
     _sharedConfigPushPending = true;
     let json = JSON.stringify(captureSharedConfig());
-    if (json === _lastSharedConfigJson) { _sharedConfigPushPending = false; _showSharedConfigSyncWarn_(false); cfgDraftSet_(0); return { ok: true, same: true }; }
+    if (json === _lastSharedConfigJson && !_cfgForce_) { _sharedConfigPushPending = false; _showSharedConfigSyncWarn_(false); cfgDraftSet_(0); return { ok: true, same: true }; }
     /* máy chủ có bản mới hơn bản máy này đang dựa vào? -> ghép */
     let st = null; try { st = await fetchSyncStamps_(); } catch (e) {}
     if (!(st && st.config && st.config === _syncStamps_.config)) {
@@ -5334,9 +5472,10 @@ async function cfgSaveOnce_() {
       if (r.found && r.config && _lastSharedConfigJson) { cfgSetState_(cfgMerge_(_lastSharedConfigJson, JSON.parse(JSON.stringify(captureSharedConfig())), r.config)); if (cfgDraftOn_()) cfgRedraw_(); }
     }
     json = JSON.stringify(captureSharedConfig());
-    const res = await callServer("save_shared_config", { config: JSON.parse(json) });
+    const res = await callServer("save_config_v2", { config: JSON.parse(json) });
     if (!(res && res.ok)) { console.error("save_shared_config thất bại:", res); throw new Error("save_shared_config_failed"); }
-    _lastSharedConfigJson = json; _syncStamps_.config = res.stamp || null;
+    _lastSharedConfigJson = json; _syncStamps_.config = res.stamp || null; _cfgForce_ = false;
+    try { localStorage.removeItem(CT_OLD_KEY_); } catch (e) {}
     _showSharedConfigSyncWarn_(false);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     cfgMetaWrite_(res.stamp || null, json, true);
@@ -5583,6 +5722,7 @@ let _liveSyncTickCount = 0;
 function startLiveSync() {
   stopLiveSync();
   setTimeout(cfgDraftRestore_, 0);
+  setTimeout(() => ctFlush_(), 1500);
   _liveSyncTickCount = 0;
   _liveSyncTimer = setInterval(pollLiveUpdates, LIVE_SYNC_INTERVAL_MS);
   if (!_liveSyncVisHandlerAttached) {
@@ -5807,6 +5947,7 @@ async function fetchSyncStamps_() {
 
 async function pollLiveUpdates() {
   if (document.hidden || !state.username) return;
+  ctFlush_();
 
   _liveSyncTickCount++;
   const tick = _liveSyncTickCount;
@@ -12191,7 +12332,7 @@ function renderClassTestStatus() {
     return;
   }
   const roster = (serverRoster.length ? serverRoster : []).filter(s => s.role !== "teacher");
-  const subs = (cData.classTest.submissions || []).filter(s => s.sessionId === active.sessionId);
+  const subs = ctSubs_(active.sessionId);
   const deadline = (active.startedAt || 0) + (active.durationMinutes || 15) * 60000;
   const remainMs = deadline - Date.now();
   const remainTxt = remainMs > 0 ? `${Math.ceil(remainMs / 60000)} phút` : "Đã hết giờ";
@@ -12218,9 +12359,10 @@ function renderClassTestSubmissionsList() {
   if (!wrap) return;
   const cData = getCurrentClassData();
   const active = cData.classTest.active;
-  const subs = (cData.classTest.submissions || []).filter(s => s.sessionId === active.sessionId);
+  const subs = ctSubs_(active.sessionId);
   if (subs.length === 0) {
-    wrap.innerHTML = '<div class="empty-note">Chưa có học sinh nào nộp bài trong phiên hiện tại.</div>';
+    const er = (_ctGv_[state.currentClassName + "|" + active.sessionId] || {}).err;
+    wrap.innerHTML = `<div class="empty-note">${er ? ctErrTxt_(er) : "Chưa có học sinh nào nộp bài trong phiên hiện tại."}</div>`;
     return;
   }
   /* THÊM MỚI: xếp danh sách theo thời gian làm bài (nhanh -> chậm) để
@@ -12232,27 +12374,12 @@ function renderClassTestSubmissionsList() {
      nhưng cứ tạo bản sao riêng cho an toàn). Bài nộp không có
      durationSeconds hợp lệ (dữ liệu cũ từ trước khi có tính năng này)
      được xếp xuống CUỐI, không tham gia xếp hạng tốc độ. */
-  const sortedSubs = subs.slice().sort((a, b) => {
-    const da = (typeof a.durationSeconds === "number") ? a.durationSeconds : Infinity;
-    const db = (typeof b.durationSeconds === "number") ? b.durationSeconds : Infinity;
-    return da - db;
-  });
-  const medals = ["🥇", "🥈", "🥉"];
-  wrap.innerHTML = sortedSubs.map((s, i) => {
-    const hasDuration = typeof s.durationSeconds === "number";
-    const medal = hasDuration && i < medals.length ? medals[i] + " " : "";
-    return `
-    <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); border:2px solid var(--paper-darker); border-radius:10px; padding:8px 12px; font-size:12px;">
-      <span>${medal}<strong>${escapeHtml(s.studentName)}</strong> ${s.autoSubmitted ? "· <span style=\"color:#B45309;\">tự động nộp</span>" : ""}</span>
-      <span style="text-align:right; color:var(--ink-soft);">
-        ${hasDuration ? `<div style="font-weight:800; color:var(--seal-dark);">⏱ ${formatDurationVi(s.durationSeconds)}</div>` : ""}
-        <div>${s.submittedAt}</div>
-      </span>
-    </div>`;
-  }).join("");
+  const medals = ["🥇 ", "🥈 ", "🥉 "];
+  wrap.innerHTML = ctSort_(subs).map((s, i) => ctRow_(s, typeof s.durationSeconds === "number" ? medals[i] : "")).join("");
 }
 
 function renderClassTestTeacherManager() {
+  ctGvLoad_();
   fillClassTestListSelect();
   renderClassTestWordsEditor();
   renderClassTestStatus();
@@ -12437,7 +12564,8 @@ function renderClassTestStudent() {
     return;
   }
 
-  const mySub = (cData.classTest.submissions || []).find(s => s.sessionId === active.sessionId && s.studentName === state.studentName);
+  const mySub = ctMySub_(active.sessionId);
+  if (!mySub && !state.classTestMyStarts[active.sessionId] && !ctBox_().done) { ctCheckMine_(); area.innerHTML = '<div class="empty-note">⏳ Đang kiểm tra bài của bạn…</div>'; return; }
 
   if (mySub) {
     /* THÊM MỚI: cho học sinh thấy lại chính thời gian mình đã làm bài
@@ -12454,6 +12582,7 @@ function renderClassTestStudent() {
         <strong style="color:var(--seal-dark); font-family:var(--serif); font-size:17px;">✅ Bạn đã nộp bài kiểm tra "${escapeHtml(list.name)}"</strong>
         <div style="font-size:12px; color:var(--ink-soft); margin-top:4px;">Nộp lúc ${mySub.submittedAt}${mySub.autoSubmitted ? " (tự động nộp do hết giờ / giáo viên đóng bài)" : ""}. Kết quả sẽ được thầy cô kiểm tra qua Google Sheet.</div>
         ${durationLine}
+        ${mySub.wait ? '<div style="font-size:13px; font-weight:800; color:#B45309; margin-top:6px;">📮 Bài đang chờ gửi lên máy chủ, đừng xóa dữ liệu web nhé</div>' : ""}
       </div>
     `;
     return;
@@ -12595,7 +12724,7 @@ function submitClassTest(auto = false, toastMsg = null) {
   const list = cData.classTest.lists.find(l => l.id === active.listId);
   if (!list || !active.sessionId) return;
 
-  const already = (cData.classTest.submissions || []).find(s => s.sessionId === active.sessionId && s.studentName === state.studentName);
+  const already = ctMySub_(active.sessionId);
   if (already) { if (toastMsg) showToast(toastMsg, "warning"); return; }
 
   const inputs = document.querySelectorAll(".classtest-ans-input");
@@ -12633,7 +12762,7 @@ function submitClassTest(auto = false, toastMsg = null) {
     durationSeconds,
     answers
   };
-  cData.classTest.submissions.push(submission);
+  ctSend_(submission, toastMsg ? 0 : 1); /* [v129] cất vào máy rồi gửi lên bảng riêng, tự gửi lại nếu mạng yếu */
 
   const rewardAmt = cData.rewardMatrix?.classTest || 25; // FIX: đọc từ cấu hình lớp (đồng bộ), không phải state.gamification cá nhân
   grantBamboo(rewardAmt, `Bài Kiểm Tra: ${list.name}`);
@@ -12641,31 +12770,6 @@ function submitClassTest(auto = false, toastMsg = null) {
      1.5s (xem pushProgressToServerNow()). */
   saveStateImmediate();
 
-  /* FIX (bài nộp Kiểm Tra Trên Lớp bị "mất", giáo viên không nhận được dù
-     học sinh đã nộp sớm hơn giờ quy định):
-     submission ở trên được push vào cData.classTest.submissions, là dữ
-     liệu thuộc field "classes" trong SHARED_FIELDS — nghĩa là nó chỉ thực
-     sự "tới tay" giáo viên (thiết bị khác) SAU KHI được đẩy lên server
-     qua save_shared_config. saveStateImmediate() ở trên chỉ lo phần
-     TIẾN TRÌNH CÁ NHÂN (Trúc/XP) được đẩy ngay (pushProgressToServerNow),
-     còn phần CẤU HÌNH DÙNG CHUNG (trong đó có submission này) vẫn đi qua
-     pushSharedConfigToServer() debounce 1.5s như bình thường — y hệt lớp
-     lỗi "vượt Thử Thách Thời Gian, thấy +Trúc nhưng vào lại app thì mất"
-     đã từng gặp và được vá bằng pushProgressToServerNow() ở trên. Học
-     sinh nộp bài sớm thường bấm thoát/tắt màn hình NGAY sau khi thấy
-     toast "Nộp bài thành công", nên nếu đúng lúc đó tab bị ẩn/đóng trước
-     khi 1.5s debounce kịp chạy, request save_shared_config bị hủy giữa
-     chừng -> bài nộp không lên server -> giáo viên (đang mở CMS ở máy
-     khác) không bao giờ thấy, dù học sinh đã "nộp thành công" trên máy
-     của chính mình. Gọi thẳng pushSharedConfigNow() ở đây (giống hệt
-     cách "Bắt Đầu Kiểm Tra"/"Đóng Bài Ngay" đã làm) để đẩy bài nộp lên
-     server NGAY LẬP TỨC, không chờ debounce — thu hẹp rủi ro chỉ còn
-     đúng khoảng thời gian 1 lượt gọi mạng (thường vài trăm ms) thay vì
-     cộng thêm 1.5s chờ vô ích. Nếu mạng lỗi tạm thời, cờ
-     _sharedConfigPushPending vẫn giữ nguyên nên lượt poll/flush kế tiếp
-     (xem flushSharedConfigOnHide_ và pollLiveUpdates) sẽ tự thử lại,
-     không cần báo lỗi làm học sinh hoang mang. */
-  pushSharedConfigNow().catch(() => {});
 
   const summaryText = answers.map((a, i) => `${i + 1}. ${a.hanzi} (${a.pinyin}) — Học sinh trả lời: "${a.studentAnswer}" | Đáp án: "${a.correctMeaning}"`).join("\n");
 
@@ -12683,7 +12787,6 @@ function submitClassTest(auto = false, toastMsg = null) {
   });
 
   if (toastMsg) showToast(toastMsg, "warning");
-  else showToast("✅ Nộp bài kiểm tra thành công!", "success");
 
   clearInterval(classTestCountdownTimer);
 }
@@ -13538,6 +13641,7 @@ function autoUnlockTeacherDashboard() {
     authBox.style.display = "none";
     dash.style.display = "block";
     renderTeacherCMS();
+    setTimeout(ctSlim_, 800); ctGvLoad_(true);
   }
 }
 
@@ -26241,6 +26345,14 @@ function gdraw(){var b=$("cms-mk"),c=G.cfg;function n(k,s){return K[k][0]+(k==="
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="cms-mk-btn")gv("get");});
 })();
 </script>
+<style id="ct-css">
+.ct-r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;background:var(--card-bg,#fff);color:inherit;border:2px solid var(--paper-darker,#dbe8dc);border-radius:12px;padding:8px 12px;font:600 14px/1.35 "Quicksand",sans-serif;cursor:pointer;margin-bottom:6px}.ct-r:active{transform:scale(.985)}.ct-m{text-align:right;color:var(--ink-soft,#5b6b5e);font-size:12.5px}.ct-m b{color:var(--seal-dark,#1f5c2e)}
+#ct-mo{position:fixed;inset:0;z-index:99970;background:rgba(15,30,18,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+#ct-mo .ct-bx{width:min(680px,100%);max-height:min(88vh,88dvh);display:flex;flex-direction:column;background:var(--paper,#f6faf4);color:var(--ink,#22301f);border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+#ct-mo .ct-hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:2px solid var(--paper-darker,#dbe8dc)}#ct-mo .ct-hd b{flex:1;font:800 18px/1.25 "Baloo 2",sans-serif;color:var(--seal-dark,#1f5c2e)}#ct-mo .ct-hd button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:rgba(0,0,0,.07);color:inherit;font:700 14px "Quicksand",sans-serif;cursor:pointer}
+#ct-mo .ct-ct{overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 18px}#ct-mo .ct-n{margin:0 0 10px;font-size:14px}
+#ct-mo .ct-a{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:9px 12px;margin-bottom:6px;border-radius:12px;background:var(--card-bg,#fff);border-left:5px solid #e0a020;font-size:15px}#ct-mo .ct-a.ok{border-color:#2fa558}#ct-mo .ct-a.no{border-color:#c9cfc9;color:var(--ink-soft,#6b776d)}#ct-mo .ct-z b{font-size:18px}#ct-mo .ct-z i{font-style:normal;font-size:13px;opacity:.75}#ct-mo .ct-a small{grid-column:2;font-size:13px;opacity:.8}
+</style>
 <style id="cfg-bar-css">
 #cfg-bar{position:fixed;width:max-content;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99980;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px);padding:8px 8px 8px 18px;border-radius:20px;background:#fff3c4;border:3px solid #f0a81e;color:#4a2c00;font:700 15px/1.3 "Baloo 2","Quicksand",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 #cfg-bar b{font-size:18px}#cfg-bar button{flex:none;min-height:46px;padding:0 14px;border:0;border-radius:14px;background:#0000000f;color:#6b4a10;font:800 15px "Baloo 2","Quicksand",sans-serif;cursor:pointer}#cfg-bar button[data-s]{padding:0 20px;background:linear-gradient(180deg,#4fc46a,#23913f);color:#fff;font-size:16px}#cfg-bar button:disabled{opacity:.55}
