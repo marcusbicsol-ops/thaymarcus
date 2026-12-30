@@ -2442,9 +2442,11 @@ W3.lst={bronze:1,silver:2,gold:3,platinum:5,legendary:7};
   <section class="view" id="view-teacher-lists">
     <div id="teacher-auth-box" style="background:var(--card-bg); border:3px solid var(--paper-darker); border-radius:24px; padding:30px; text-align:center; max-width:440px; margin:40px auto;">
       <h3 style="font-family:var(--serif); color:var(--seal-dark);">🔒 CMS Quản Trị Giáo Viên</h3>
-      <p style="font-size:13px; color:var(--ink-soft); margin-bottom:16px;">Vui lòng nhập mật khẩu giáo viên để quản trị lớp học, từ vựng và kinh tế Trúc:</p>
-      <input type="password" id="teacher-password-input" placeholder="Mật khẩu giáo viên..." style="width:100%; margin-bottom:16px; text-align:center;">
-      <button class="btn btn-primary" id="teacher-login-btn" style="width:100%;">Mở CMS Quản Trị</button>
+      <p style="font-size:15px; line-height:1.5; color:var(--ink-soft); margin-bottom:16px;">Đăng nhập web bằng tài khoản của thầy, rồi nhập lại mật khẩu của tài khoản đó:</p>
+      <input type="password" id="teacher-password-input" autocomplete="current-password" aria-label="Mật khẩu tài khoản của thầy" placeholder="Mật khẩu tài khoản của thầy" style="width:100%; min-height:46px; font-size:16px; margin-bottom:12px; text-align:center;">
+      <div id="teacher-code-row" style="display:none;"><input type="text" id="teacher-code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mã SL" placeholder="Mã SL-... (chỉ nhập lần đầu)" style="width:100%; min-height:46px; font-size:16px; margin-bottom:12px; text-align:center;"></div>
+      <button class="btn btn-primary" id="teacher-login-btn" style="width:100%; min-height:46px;">Mở CMS Quản Trị</button>
+      <p id="teacher-auth-msg" role="status" style="margin:12px 0 0; font-size:15px; line-height:1.5; font-weight:700; color:#8a4b00;"></p>
     </div>
 
     <div id="teacher-dashboard" style="display:none;">
@@ -2870,7 +2872,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261230a"; /* [30/12 · v136] 💾 CMS: tải bản sao toàn bộ database về máy (cần SQL v136) + mở web không tải trùng danh sách lớp + [29/12 · v135] ⚡ Phó Bản: lời mời, phòng mở, bắt đầu, hạ trùm báo tới máy bạn trong 1–2 giây (không cần SQL) + [29/12 · v134] 🔁 Phó Bản: "Đánh lại cùng đội này" gửi lời mời, bạn đồng ý mới vào (cần SQL v134) + [29/12 · v133] 🎯 Thần Thú: tự chọn con để săn, chuyển mảnh miễn phí 1 lần (cần SQL v133) + [29/12 · v132] 🎨 Khổng Tước Ngũ Sắc màu rực hơn (thay web3d.js) + [29/12 · v131] 🎨 Hình mới cho Khổng Tước Ngũ Sắc (thay web3d.js) + [29/12 · v130] 🎨 Hình mới cho Bạch Xà Tiên Tử và Phượng Hoàng Tái Sinh (thay web3d.js) + [29/12 · v129] 📝 Bài nộp Kiểm Tra Trên Lớp ra bảng riêng, thầy xem lại được bài các buổi cũ (cần SQL v129) + [29/12 · v128] 🗂️ Lưu cấu hình gọn: CMS gom thay đổi bấm Lưu mới gửi, ghép thay vì ghi đè, không đổi thì không tải lại (cần SQL v128) + [28/12 · v127] 🏮 Chợ Tiên (cần SQL v127, thêm market3d.js) + [28/12 · v126] 🖼️ Ảnh 3D hỏng thì tự tải lại, boss hiện bóng trong lúc chờ (không cần SQL, không có file ảnh mới) + [27/12 · v125] 🏛️ Bán Thần Đài, 🦊 5 dạng Cửu Vĩ Hồ mỗi dạng một tính cách (cần sql_RIENG_web_v125 và pet3d2.js mới) + [27/12 · v124] 🦊 Cửu Vĩ Hồ 5 dạng, 🔮 Linh Châu, 🌈 Hợp Nhất Bán Thần (cần sql_RIENG_web_v124 và pet3d2.js mới) + [27/12 · v123] 🏹 Săn 10 thú truyền thuyết mới, ♻️ Tái Sinh thay Truyền Công, 📖 Bộ sưu tập thú (cần sql_RIENG_web_v123 và file ảnh mới pet3d2.js) + [27/12 · v122] 🌌 Thần Thú: thần quang từng bậc, 👑 Phong Thần, 🏛️ Thần Điện, 🙏 Ban Phúc, danh hiệu sưu tầm (cần sql_RIENG_web_v122 và file ảnh mới aura3d.js) + [27/12 · v121] 🐾 Linh Thú: 🔄 Truyền Công (con mới lên bằng cấp con cũ), ✨ mốc hào quang cấp 75, 100, 150, 200 (cần sql_RIENG_web_v121) + [27/12 · v120] ⛰️ Linh Mạch: 👹 tướng địch chiếm mỏ trống, 💰 cướp khoáng hoặc 🚩 chiếm mỏ, bị chiếm chỉ nghỉ 30 phút, ⛺ Mỏ Phụ (cần sql_RIENG_web_v120) + [27/12 · v119] 🤖 Phó Bản: gọi trợ chiến Tam Quốc lấp chỗ trống, ⏰ Giờ Vàng 20–21 giờ, lời mời hiện nhanh hơn (20 giây), viết lại dòng kỹ năng thú đi cùng đội Tướng (cần sql_RIENG_web_v119) + [26/12 · v118] sửa khung màu lem sau tướng Tam Quốc và ô Tinh luyện quặng + [26/12 · v117] phòng đang tìm người cũng tự hiện, đưa lên đầu sảnh (cần SQL v117) + [26/12 · v116] lời mời Phó Bản tự hiện ở mọi tab (cần SQL v116) + [26/12 · v115] Phó Bản: Thân Thiết, Mảnh Thẻ, Đang rảnh, link rủ, Vào nhanh (cần SQL v115) + [26/12 · v114] Phó Bản: nút Nhận thua, đánh xong được vào trận khác, báo lỗi máy chủ rõ ràng (cần SQL v114) + [25/12 · v113] chỉ số riêng từng linh thú: Máu, Công, Thủ, Tốc (cần SQL v113) + [25/12 · v112b] hết nháy bảng Lực Chiến trên iPhone + [25/12 · v112] mục Linh Thú riêng + bảng Lực Chiến (cần SQL v112) + [25/12 · v111] Phó Bản tổ đội (cần SQL v111 + file pb3d.js) + [25/12 · v110] chạm mỏ là thấy vì sao được bảo vệ, tới mấy giờ (cần SQL v110) + [25/12 · v109] Yêu Vương mạnh hơn, nổi giận, quà đến muộn (cần SQL v109) + [25/12 · v108] kỹ năng Thần Thú ghi rõ số, so với thú truyền thuyết, nút Xem chiêu (KHÔNG đổi SQL) + [25/12 · v107] 25 thú truyền thuyết có chiêu riêng khi cướp mỏ / Long Mạch, luật chơi viết lại đầy đủ (chạy sql_RIENG_web_v107) + [25/12 · v106] 7 thú truyền thuyết mới (18 → 25), mỏ hoạt động và cướp được cả đêm (chạy sql_RIENG_web_v106, cần web3d.js mới) + [25/12 · v105] 5 Thần Thú mới, 🌠 Thức tỉnh, 💞 Cặp duyên, 🧩 Tàng Bảo Đồ, 👹 Yêu Vương, 📜 Công thức ẩn (chạy sql_RIENG_web_v105, cần god3d.js mới + god3d2.js) + [25/12 · v104] 🌌 Thượng Cổ Thần Thú + 🔥 Lò Luyện + 🏡 Động Phủ (chạy sql_RIENG_web_v104_than_thu.sql, cần file god3d.js) + [24/12 · v103] ⛏️ Đào Hầm + 🥚 Trứng Linh Thú trong tab Linh Mạch (chạy sql_RIENG_web_v103_dao_ham_trung.sql, cần file dig3d.js) + [24/12 · v102] ✨ Trận pet mới: sân đấu 3D, cắt cảnh tuyệt chiêu, kỹ xảo theo hệ (cần mine3d.js mới, không đổi SQL) + [24/12 · v101] 🐾 Cướp mỏ + Long Mạch: chỉ linh thú đánh nhau, chọn 4 thú, khắc hệ, không hòa (chạy sql_RIENG_web_v101_linh_mach.sql) + [v100] ⚡ Nút Cấu hình hiển thị (Tự động / Đẹp nhất / Cân bằng / Siêu mượt), sửa giật trên iPhone, không đổi SQL + [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v101_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261230b"; /* [30/12 · v137] 🔐 Mọi việc ghi dữ liệu đều qua cửa có kiểm tra mật khẩu, bỏ mật khẩu CMS khỏi mã nguồn (cần SQL v137) + [30/12 · v136] 💾 CMS: tải bản sao toàn bộ database về máy (cần SQL v136) + mở web không tải trùng danh sách lớp + [29/12 · v135] ⚡ Phó Bản: lời mời, phòng mở, bắt đầu, hạ trùm báo tới máy bạn trong 1–2 giây (không cần SQL) + [29/12 · v134] 🔁 Phó Bản: "Đánh lại cùng đội này" gửi lời mời, bạn đồng ý mới vào (cần SQL v134) + [29/12 · v133] 🎯 Thần Thú: tự chọn con để săn, chuyển mảnh miễn phí 1 lần (cần SQL v133) + [29/12 · v132] 🎨 Khổng Tước Ngũ Sắc màu rực hơn (thay web3d.js) + [29/12 · v131] 🎨 Hình mới cho Khổng Tước Ngũ Sắc (thay web3d.js) + [29/12 · v130] 🎨 Hình mới cho Bạch Xà Tiên Tử và Phượng Hoàng Tái Sinh (thay web3d.js) + [29/12 · v129] 📝 Bài nộp Kiểm Tra Trên Lớp ra bảng riêng, thầy xem lại được bài các buổi cũ (cần SQL v129) + [29/12 · v128] 🗂️ Lưu cấu hình gọn: CMS gom thay đổi bấm Lưu mới gửi, ghép thay vì ghi đè, không đổi thì không tải lại (cần SQL v128) + [28/12 · v127] 🏮 Chợ Tiên (cần SQL v127, thêm market3d.js) + [28/12 · v126] 🖼️ Ảnh 3D hỏng thì tự tải lại, boss hiện bóng trong lúc chờ (không cần SQL, không có file ảnh mới) + [27/12 · v125] 🏛️ Bán Thần Đài, 🦊 5 dạng Cửu Vĩ Hồ mỗi dạng một tính cách (cần sql_RIENG_web_v125 và pet3d2.js mới) + [27/12 · v124] 🦊 Cửu Vĩ Hồ 5 dạng, 🔮 Linh Châu, 🌈 Hợp Nhất Bán Thần (cần sql_RIENG_web_v124 và pet3d2.js mới) + [27/12 · v123] 🏹 Săn 10 thú truyền thuyết mới, ♻️ Tái Sinh thay Truyền Công, 📖 Bộ sưu tập thú (cần sql_RIENG_web_v123 và file ảnh mới pet3d2.js) + [27/12 · v122] 🌌 Thần Thú: thần quang từng bậc, 👑 Phong Thần, 🏛️ Thần Điện, 🙏 Ban Phúc, danh hiệu sưu tầm (cần sql_RIENG_web_v122 và file ảnh mới aura3d.js) + [27/12 · v121] 🐾 Linh Thú: 🔄 Truyền Công (con mới lên bằng cấp con cũ), ✨ mốc hào quang cấp 75, 100, 150, 200 (cần sql_RIENG_web_v121) + [27/12 · v120] ⛰️ Linh Mạch: 👹 tướng địch chiếm mỏ trống, 💰 cướp khoáng hoặc 🚩 chiếm mỏ, bị chiếm chỉ nghỉ 30 phút, ⛺ Mỏ Phụ (cần sql_RIENG_web_v120) + [27/12 · v119] 🤖 Phó Bản: gọi trợ chiến Tam Quốc lấp chỗ trống, ⏰ Giờ Vàng 20–21 giờ, lời mời hiện nhanh hơn (20 giây), viết lại dòng kỹ năng thú đi cùng đội Tướng (cần sql_RIENG_web_v119) + [26/12 · v118] sửa khung màu lem sau tướng Tam Quốc và ô Tinh luyện quặng + [26/12 · v117] phòng đang tìm người cũng tự hiện, đưa lên đầu sảnh (cần SQL v117) + [26/12 · v116] lời mời Phó Bản tự hiện ở mọi tab (cần SQL v116) + [26/12 · v115] Phó Bản: Thân Thiết, Mảnh Thẻ, Đang rảnh, link rủ, Vào nhanh (cần SQL v115) + [26/12 · v114] Phó Bản: nút Nhận thua, đánh xong được vào trận khác, báo lỗi máy chủ rõ ràng (cần SQL v114) + [25/12 · v113] chỉ số riêng từng linh thú: Máu, Công, Thủ, Tốc (cần SQL v113) + [25/12 · v112b] hết nháy bảng Lực Chiến trên iPhone + [25/12 · v112] mục Linh Thú riêng + bảng Lực Chiến (cần SQL v112) + [25/12 · v111] Phó Bản tổ đội (cần SQL v111 + file pb3d.js) + [25/12 · v110] chạm mỏ là thấy vì sao được bảo vệ, tới mấy giờ (cần SQL v110) + [25/12 · v109] Yêu Vương mạnh hơn, nổi giận, quà đến muộn (cần SQL v109) + [25/12 · v108] kỹ năng Thần Thú ghi rõ số, so với thú truyền thuyết, nút Xem chiêu (KHÔNG đổi SQL) + [25/12 · v107] 25 thú truyền thuyết có chiêu riêng khi cướp mỏ / Long Mạch, luật chơi viết lại đầy đủ (chạy sql_RIENG_web_v107) + [25/12 · v106] 7 thú truyền thuyết mới (18 → 25), mỏ hoạt động và cướp được cả đêm (chạy sql_RIENG_web_v106, cần web3d.js mới) + [25/12 · v105] 5 Thần Thú mới, 🌠 Thức tỉnh, 💞 Cặp duyên, 🧩 Tàng Bảo Đồ, 👹 Yêu Vương, 📜 Công thức ẩn (chạy sql_RIENG_web_v105, cần god3d.js mới + god3d2.js) + [25/12 · v104] 🌌 Thượng Cổ Thần Thú + 🔥 Lò Luyện + 🏡 Động Phủ (chạy sql_RIENG_web_v104_than_thu.sql, cần file god3d.js) + [24/12 · v103] ⛏️ Đào Hầm + 🥚 Trứng Linh Thú trong tab Linh Mạch (chạy sql_RIENG_web_v103_dao_ham_trung.sql, cần file dig3d.js) + [24/12 · v102] ✨ Trận pet mới: sân đấu 3D, cắt cảnh tuyệt chiêu, kỹ xảo theo hệ (cần mine3d.js mới, không đổi SQL) + [24/12 · v101] 🐾 Cướp mỏ + Long Mạch: chỉ linh thú đánh nhau, chọn 4 thú, khắc hệ, không hòa (chạy sql_RIENG_web_v101_linh_mach.sql) + [v100] ⚡ Nút Cấu hình hiển thị (Tự động / Đẹp nhất / Cân bằng / Siêu mượt), sửa giật trên iPhone, không đổi SQL + [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v101_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -2938,6 +2940,41 @@ const SUPABASE_ACTIONS_ = {
   get_sync_stamps: { fn: "get_sync_stamps", params: { username: "p_username", className: "p_class_name" } }
 };
 
+/* =========================================================
+   🔐 [v137] CỬA CHUNG CÓ KIỂM TRA: sec_p
+   Các việc dưới đây gửi kèm tài khoản + mật khẩu, máy chủ tự kiểm tra rồi mới gọi hàm cũ. Việc của thầy cần thêm mã SL-...
+   Máy chủ chưa có sec_p (chưa chạy SQL v137) thì dùng đường cũ. Học sinh thiếu mật khẩu trong máy: dùng đường cũ nếu còn mở,
+   đã khóa thì hỏi lại mật khẩu ngay tại chỗ, không mất gì đang có trên máy.
+   ========================================================= */
+const SEC_HS_ = { save_progress: 1, transfer_decoration: 1, join_class: 1, register_account: 1 };
+const SEC_GV_ = { save_config_v2: 1, grant_bamboo: 1, award_badge: 1, delete_account: 1, remove_class_member: 1, delete_class_members: 1, update_account_name: 1 };
+let _secNone_ = 0;
+function cmsCode_() { try { return localStorage.getItem("bk_code") || ""; } catch (e) { return ""; } }
+function secMissing_(e) { return !!e && (e.code === "PGRST202" || /could not find the function|schema cache/i.test(String(e.message || ""))); }
+/* trả null nếu máy chủ chưa có sec_p */
+async function secCall_(act, data, pw, code) {
+  if (Date.now() < _secNone_) return null;
+  const { data: r, error } = await supabaseClient.rpc("sec_p", { p_username: state.username || "", p_password: pw === undefined ? ctPw_() : pw, p_act: act, p_data: data || {}, p_code: code === undefined ? cmsCode_() || null : code });
+  if (error) { if (secMissing_(error)) { _secNone_ = Date.now() + 60000; return null; } throw error; }
+  return r;
+}
+let _secAsk_ = false;
+function secAskPw_() {
+  if (_secAsk_ || !state.username) return; _secAsk_ = true;
+  const o = document.createElement("div"); o.id = "sec-ask"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Nhập lại mật khẩu");
+  o.style.cssText = "position:fixed;inset:0;z-index:999990;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,30,20,.55)";
+  o.innerHTML = '<form style="width:min(400px,100%);padding:24px;border-radius:24px;background:var(--card-bg,#fff);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)"><h3 style="margin:0 0 8px;color:var(--seal-dark);font-family:var(--serif)">🔐 Nhập lại mật khẩu nhé</h3><p style="margin:0 0 14px;font-size:16px;line-height:1.5">Web vừa tăng bảo mật. Bạn nhập mật khẩu một lần để tiếp tục lưu điểm. Điểm trên máy vẫn còn nguyên.</p><input type="password" autocomplete="current-password" aria-label="Mật khẩu" placeholder="Mật khẩu của bạn" style="width:100%;min-height:48px;font-size:16px;text-align:center;margin-bottom:10px"><p data-e role="alert" style="margin:0 0 10px;font-size:15px;font-weight:700;color:#b3261e"></p><button class="btn btn-primary" style="width:100%;min-height:48px;font-size:17px">Tiếp tục</button></form>';
+  document.body.appendChild(o);
+  const f = o.querySelector("form"), i = o.querySelector("input"), e = o.querySelector("[data-e]"), b = o.querySelector("button"); setTimeout(() => i.focus(), 60);
+  f.onsubmit = async ev => {
+    ev.preventDefault(); if (!i.value || b.disabled) return; b.disabled = true; e.textContent = "";
+    const u = String(state.username).toLowerCase(), r = await callServer("login_account", { username: u, password: i.value, role: "student" });
+    b.disabled = false;
+    if (!r || !r.ok) { e.textContent = r && r.error === "wrong_password" ? "Mật khẩu chưa đúng, bạn thử lại nhé!" : "Chưa kết nối được máy chủ, bạn thử lại nhé!"; return; }
+    const a = getLocalAccounts(); a[u] = Object.assign({}, r.account || {}, { password: i.value }); saveLocalAccounts(a);
+    o.remove(); _secAsk_ = false; try { saveStateImmediate(); } catch (x) {}
+  };
+}
 async function callSupabaseRpc_(action, data) {
   if (!supabaseClient) {
     /* Client chưa từng khởi tạo được (xem try/catch ở trên) — báo lỗi rõ
@@ -2951,7 +2988,14 @@ async function callSupabaseRpc_(action, data) {
   Object.keys(spec.params).forEach(clientKey => {
     rpcParams[spec.params[clientKey]] = data[clientKey] !== undefined ? data[clientKey] : null;
   });
+  let secRes = null;
+  if (SEC_HS_[action] || SEC_GV_[action]) {
+    const viecThay = SEC_GV_[action] || (action === "join_class" && String(data.username || "").toLowerCase() !== String(state.username || "").toLowerCase());
+    secRes = await secCall_(spec.fn, rpcParams, undefined, viecThay ? undefined : null);
+    if (secRes && !(secRes.error === "bad_auth" && !viecThay)) return secRes;
+  }
   const { data: result, error } = await supabaseClient.rpc(spec.fn, rpcParams);
+  if (error && secRes) { if (action === "save_progress") secAskPw_(); return secRes; }
   if (error) {
     console.error("Supabase RPC lỗi (action=" + action + "):", error);
     throw error;
@@ -4315,6 +4359,12 @@ function callServer(action, data = {}, _isRetry = false) {
 function describeServerError(res) {
   const code = res && res.error;
   switch (code) {
+    case "bad_auth":
+      return "Mật khẩu lưu trên máy này không còn đúng. Hãy đăng xuất rồi đăng nhập lại.";
+    case "not_gv": case "bad_code":
+      return "Máy này chưa được mở quyền giáo viên. Thầy vào CMS, nhập mật khẩu và mã SL-... một lần nhé.";
+    case "locked":
+      return "Nhập sai mã quá nhiều lần, thầy đợi 1 giờ rồi thử lại.";
     case "network":
       return "Không kết nối được máy chủ (mất mạng, hoặc URL Apps Script sai/chưa deploy). Vui lòng kiểm tra mạng và thử lại!";
     case "unknown_action":
@@ -5469,6 +5519,28 @@ function pushSharedConfigNow() {
   _cfgChain_ = p.catch(() => {});
   return p;
 }
+async function cfgSaveHs_(json) {
+  const base = _lastSharedConfigJson ? JSON.parse(_lastSharedConfigJson) : {}, cur = JSON.parse(json), u = state.username, d = {};
+  const s = x => JSON.stringify(x === undefined ? null : x), nb = (base.bambooDebts || {})[u], nc = (cur.bambooDebts || {})[u];
+  if (nc && s(nb) !== s(nc)) d.debt = { amt: nc.amt, t: nc.t };
+  const gr = [];
+  Object.keys(cur.classes || {}).forEach(c => {
+    const cu = new Set((((base.classes || {})[c] || {}).grammarSubmissions || []).map(s));
+    ((cur.classes[c] || {}).grammarSubmissions || []).forEach(x => { if (x && x.studentName === state.studentName && !cu.has(s(x))) gr.push({ c: c, s: x }); });
+  });
+  if (gr.length) d.gram = gr;
+  let r = { ok: true, same: true };
+  if (d.debt || d.gram) {
+    try { r = await secCall_("cfg_hs", d, undefined, null); } catch (e) { throw new Error("save_shared_config_failed"); }
+    if (r === null || r.error === "bad_auth") return null; /* máy chủ chưa có cửa mới, hoặc máy thiếu mật khẩu: thử đường cũ */
+    if (!r.ok) throw new Error("save_shared_config_failed");
+  }
+  _lastSharedConfigJson = json; _sharedConfigPushPending = false; _showSharedConfigSyncWarn_(false);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  if (r.stamp && r.old && r.old === _syncStamps_.config) { _syncStamps_.config = r.stamp; cfgMetaWrite_(r.stamp, json, false); }
+  if (JSON.stringify(captureSharedConfig()) !== json) pushSharedConfigToServer();
+  return r;
+}
 async function cfgSaveOnce_() {
   _cfgSaving_++;
   try {
@@ -5479,6 +5551,8 @@ async function cfgSaveOnce_() {
     _sharedConfigPushPending = true;
     let json = JSON.stringify(captureSharedConfig());
     if (json === _lastSharedConfigJson && !_cfgForce_) { _sharedConfigPushPending = false; _showSharedConfigSyncWarn_(false); cfgDraftSet_(0); return { ok: true, same: true }; }
+    /* [v137] máy học sinh: chỉ gửi khoản nợ và bài ngữ pháp của chính mình, không gửi cả khối cấu hình */
+    if (!cfgDraftMode_() && !cmsCode_() && !_cfgForce_) { const hs = await cfgSaveHs_(json); if (hs) return hs; }
     /* máy chủ có bản mới hơn bản máy này đang dựa vào? -> ghép */
     let st = null; try { st = await fetchSyncStamps_(); } catch (e) {}
     if (!(st && st.config && st.config === _syncStamps_.config)) {
@@ -5488,6 +5562,7 @@ async function cfgSaveOnce_() {
     }
     json = JSON.stringify(captureSharedConfig());
     const res = await callServer("save_config_v2", { config: JSON.parse(json) });
+    if (res && !res.ok && res.error !== "network" && cfgDraftMode_()) showToast("⚠️ " + describeServerError(res), "error");
     if (!(res && res.ok)) { console.error("save_shared_config thất bại:", res); throw new Error("save_shared_config_failed"); }
     _lastSharedConfigJson = json; _syncStamps_.config = res.stamp || null; _cfgForce_ = false;
     try { localStorage.removeItem(CT_OLD_KEY_); } catch (e) {}
@@ -6736,10 +6811,7 @@ function getLocalAccounts() {
     const raw = localStorage.getItem("zhVocabApp_accounts_v1");
     if (raw) return JSON.parse(raw);
   } catch (e) {}
-  return {
-    "minhanh": { username: "minhanh", displayName: "Nguyễn Minh Anh", password: "123", role: "student" },
-    "teacher": { username: "teacher", displayName: "Thầy Marcus (GV)", password: "123455", role: "teacher" }
-  };
+  return {};
 }
 
 function saveLocalAccounts(accs) {
@@ -6902,7 +6974,7 @@ async function loginSuccess(user) {
   document.getElementById("class-selector-overlay").style.display = "flex";
   initClassSelector();
 
-  if (state.role === "teacher") {
+  if (state.role === "teacher" && cmsCode_()) {
     autoUnlockTeacherDashboard();
   }
 
@@ -13768,14 +13840,30 @@ function bkInit_() {
   });
 }
 
+/* [v137] Mở CMS: máy chủ kiểm tra mật khẩu tài khoản của thầy + mã SL-... (mã chỉ nhập lần đầu trên mỗi máy) */
+async function cmsOpen_() {
+  const $ = i => document.getElementById(i), b = $("teacher-login-btn"), m = $("teacher-auth-msg"), pw = $("teacher-password-input").value, ci = $("teacher-code-input"), code = (ci.value || cmsCode_()).replace(/\s/g, "").toUpperCase();
+  const noi = t => { m.textContent = t; };
+  if (!pw) { noi("Thầy nhập mật khẩu tài khoản đang đăng nhập nhé."); return; }
+  b.disabled = true; noi("Đang kiểm tra...");
+  let r; try { r = await secCall_("cms", {}, pw, code || null); } catch (e) { r = { ok: false, error: "network" }; }
+  b.disabled = false;
+  if (r && r.ok) {
+    try { localStorage.setItem("bk_code", code); } catch (e) {}
+    const a = getLocalAccounts(), k = String(state.username || "").toLowerCase(); a[k] = Object.assign({ username: state.username, displayName: state.studentName, role: state.role }, a[k] || {}, { password: pw }); saveLocalAccounts(a);
+    const c = $("bk-code"); if (c) c.value = code;
+    $("teacher-password-input").value = ""; ci.value = ""; noi(""); cmsBox_(); autoUnlockTeacherDashboard(); return;
+  }
+  const e = r === null ? "none" : r && r.error;
+  if (e === "bad_code") { $("teacher-code-row").style.display = "block"; ci.focus(); }
+  noi(e === "none" ? "Supabase chưa có phần bảo mật mới. Thầy chạy file SQL v137 trước nhé." : e === "bad_auth" ? "Mật khẩu chưa đúng. Đây là mật khẩu của tài khoản đang đăng nhập trên web: " + (state.studentName || state.username || "") + "." : e === "bad_code" ? (code ? "Mã SL-... chưa đúng, thầy kiểm tra lại nhé." : "Máy này mở CMS lần đầu, thầy nhập thêm mã SL-... nhé.") : e === "not_gv" ? "Tài khoản " + (state.studentName || state.username) + " không phải tài khoản của giáo viên." : e === "locked" ? "Nhập sai mã quá nhiều lần, thầy đợi 1 giờ rồi thử lại." : "Chưa kết nối được máy chủ, thầy thử lại nhé.");
+}
+function cmsBox_() { const r = document.getElementById("teacher-code-row"); if (r) r.style.display = cmsCode_() ? "none" : "block"; }
 function initTeacherCMSHandlers() {
+  cmsBox_();
+  ["teacher-password-input", "teacher-code-input"].forEach(i => document.getElementById(i)?.addEventListener("keydown", e => { if (e.key === "Enter") cmsOpen_(); }));
   document.getElementById("teacher-login-btn")?.addEventListener("click", () => {
-    const p = document.getElementById("teacher-password-input").value;
-    if (p === "1234555") {
-      autoUnlockTeacherDashboard();
-    } else {
-      alert("Mật khẩu giáo viên không chính xác!");
-    }
+    cmsOpen_();
   });
 
   document.getElementById("teacher-logout-btn")?.addEventListener("click", () => {
