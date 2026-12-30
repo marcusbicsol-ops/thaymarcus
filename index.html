@@ -2453,11 +2453,25 @@ W3.lst={bronze:1,silver:2,gold:3,platinum:5,legendary:7};
         <button class="btn btn-outline" id="teacher-logout-btn">Đăng xuất CMS</button>
       </div>
 
+      <!-- [v136] SAO LƯU TOÀN BỘ DATABASE -->
+      <div id="bk-box" style="background:var(--card-bg); border:3px solid var(--paper-darker); border-radius:22px; padding:20px; margin-bottom:20px;">
+        <h4 style="margin:0 0 6px; color:var(--seal-dark); font-family:var(--serif);">🛟 Tải bản sao toàn bộ database về máy</h4>
+        <p style="margin:0 0 12px; font-size:15px; line-height:1.5; color:var(--ink-soft);">Gồm tài khoản, điểm, tiến độ, thú, đồ, bài kiểm tra và danh sách từ của mọi lớp. Nên tải mỗi tuần một lần, tải trên máy tính.</p>
+        <p id="bk-last" style="margin:0 0 12px; padding:10px 14px; border-radius:14px; font-size:15px; font-weight:700;"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="bk-code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mã sao lưu" placeholder="Mã sao lưu: SL-..." style="flex:1 1 230px; min-width:0; min-height:46px; font-size:16px;">
+          <button class="btn btn-primary" id="bk-go" style="min-height:46px;">⬇️ Tải bản sao về máy</button>
+        </div>
+        <div id="bk-bar" style="display:none; height:14px; margin-top:14px; border-radius:9px; background:var(--paper-darker); overflow:hidden;"><i style="display:block; height:100%; width:0; background:linear-gradient(90deg,#35c878,#1f9d55); transition:width .25s;"></i></div>
+        <p id="bk-msg" role="status" style="margin:10px 0 0; font-size:15px; line-height:1.5;"></p>
+      </div>
+
       <!-- SAO LƯU & KHÔI PHỤC DỮ LIỆU -->
       <div style="background:var(--card-bg); border:3px solid var(--paper-darker); border-radius:22px; padding:20px; margin-bottom:20px;">
-        <h4 style="margin:0 0 10px; color:var(--seal-dark); font-family:var(--serif);">💾 Sao Lưu & Khôi Phục Dữ Liệu (JSON Backup)</h4>
+        <h4 style="margin:0 0 10px; color:var(--seal-dark); font-family:var(--serif);">💾 Danh sách từ & cấu hình lớp (JSON)</h4>
+        <p style="margin:0 0 12px; font-size:15px; line-height:1.5; color:var(--ink-soft);">Chỉ gồm những gì đang có trên máy này, không có điểm và tiến độ của học sinh khác.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="backup-export-btn">⬇️ Xuất toàn bộ dữ liệu (JSON)</button>
+          <button class="btn btn-primary" id="backup-export-btn">⬇️ Xuất danh sách từ (JSON)</button>
           <button class="btn btn-outline" id="backup-import-trigger-btn">⬆️ Khôi phục từ file JSON</button>
           <input type="file" id="backup-import-file" accept=".json,application/json" style="display:none;">
         </div>
@@ -2856,7 +2870,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261229i"; /* [29/12 · v135] ⚡ Phó Bản: lời mời, phòng mở, bắt đầu, hạ trùm báo tới máy bạn trong 1–2 giây (không cần SQL) + [29/12 · v134] 🔁 Phó Bản: "Đánh lại cùng đội này" gửi lời mời, bạn đồng ý mới vào (cần SQL v134) + [29/12 · v133] 🎯 Thần Thú: tự chọn con để săn, chuyển mảnh miễn phí 1 lần (cần SQL v133) + [29/12 · v132] 🎨 Khổng Tước Ngũ Sắc màu rực hơn (thay web3d.js) + [29/12 · v131] 🎨 Hình mới cho Khổng Tước Ngũ Sắc (thay web3d.js) + [29/12 · v130] 🎨 Hình mới cho Bạch Xà Tiên Tử và Phượng Hoàng Tái Sinh (thay web3d.js) + [29/12 · v129] 📝 Bài nộp Kiểm Tra Trên Lớp ra bảng riêng, thầy xem lại được bài các buổi cũ (cần SQL v129) + [29/12 · v128] 🗂️ Lưu cấu hình gọn: CMS gom thay đổi bấm Lưu mới gửi, ghép thay vì ghi đè, không đổi thì không tải lại (cần SQL v128) + [28/12 · v127] 🏮 Chợ Tiên (cần SQL v127, thêm market3d.js) + [28/12 · v126] 🖼️ Ảnh 3D hỏng thì tự tải lại, boss hiện bóng trong lúc chờ (không cần SQL, không có file ảnh mới) + [27/12 · v125] 🏛️ Bán Thần Đài, 🦊 5 dạng Cửu Vĩ Hồ mỗi dạng một tính cách (cần sql_RIENG_web_v125 và pet3d2.js mới) + [27/12 · v124] 🦊 Cửu Vĩ Hồ 5 dạng, 🔮 Linh Châu, 🌈 Hợp Nhất Bán Thần (cần sql_RIENG_web_v124 và pet3d2.js mới) + [27/12 · v123] 🏹 Săn 10 thú truyền thuyết mới, ♻️ Tái Sinh thay Truyền Công, 📖 Bộ sưu tập thú (cần sql_RIENG_web_v123 và file ảnh mới pet3d2.js) + [27/12 · v122] 🌌 Thần Thú: thần quang từng bậc, 👑 Phong Thần, 🏛️ Thần Điện, 🙏 Ban Phúc, danh hiệu sưu tầm (cần sql_RIENG_web_v122 và file ảnh mới aura3d.js) + [27/12 · v121] 🐾 Linh Thú: 🔄 Truyền Công (con mới lên bằng cấp con cũ), ✨ mốc hào quang cấp 75, 100, 150, 200 (cần sql_RIENG_web_v121) + [27/12 · v120] ⛰️ Linh Mạch: 👹 tướng địch chiếm mỏ trống, 💰 cướp khoáng hoặc 🚩 chiếm mỏ, bị chiếm chỉ nghỉ 30 phút, ⛺ Mỏ Phụ (cần sql_RIENG_web_v120) + [27/12 · v119] 🤖 Phó Bản: gọi trợ chiến Tam Quốc lấp chỗ trống, ⏰ Giờ Vàng 20–21 giờ, lời mời hiện nhanh hơn (20 giây), viết lại dòng kỹ năng thú đi cùng đội Tướng (cần sql_RIENG_web_v119) + [26/12 · v118] sửa khung màu lem sau tướng Tam Quốc và ô Tinh luyện quặng + [26/12 · v117] phòng đang tìm người cũng tự hiện, đưa lên đầu sảnh (cần SQL v117) + [26/12 · v116] lời mời Phó Bản tự hiện ở mọi tab (cần SQL v116) + [26/12 · v115] Phó Bản: Thân Thiết, Mảnh Thẻ, Đang rảnh, link rủ, Vào nhanh (cần SQL v115) + [26/12 · v114] Phó Bản: nút Nhận thua, đánh xong được vào trận khác, báo lỗi máy chủ rõ ràng (cần SQL v114) + [25/12 · v113] chỉ số riêng từng linh thú: Máu, Công, Thủ, Tốc (cần SQL v113) + [25/12 · v112b] hết nháy bảng Lực Chiến trên iPhone + [25/12 · v112] mục Linh Thú riêng + bảng Lực Chiến (cần SQL v112) + [25/12 · v111] Phó Bản tổ đội (cần SQL v111 + file pb3d.js) + [25/12 · v110] chạm mỏ là thấy vì sao được bảo vệ, tới mấy giờ (cần SQL v110) + [25/12 · v109] Yêu Vương mạnh hơn, nổi giận, quà đến muộn (cần SQL v109) + [25/12 · v108] kỹ năng Thần Thú ghi rõ số, so với thú truyền thuyết, nút Xem chiêu (KHÔNG đổi SQL) + [25/12 · v107] 25 thú truyền thuyết có chiêu riêng khi cướp mỏ / Long Mạch, luật chơi viết lại đầy đủ (chạy sql_RIENG_web_v107) + [25/12 · v106] 7 thú truyền thuyết mới (18 → 25), mỏ hoạt động và cướp được cả đêm (chạy sql_RIENG_web_v106, cần web3d.js mới) + [25/12 · v105] 5 Thần Thú mới, 🌠 Thức tỉnh, 💞 Cặp duyên, 🧩 Tàng Bảo Đồ, 👹 Yêu Vương, 📜 Công thức ẩn (chạy sql_RIENG_web_v105, cần god3d.js mới + god3d2.js) + [25/12 · v104] 🌌 Thượng Cổ Thần Thú + 🔥 Lò Luyện + 🏡 Động Phủ (chạy sql_RIENG_web_v104_than_thu.sql, cần file god3d.js) + [24/12 · v103] ⛏️ Đào Hầm + 🥚 Trứng Linh Thú trong tab Linh Mạch (chạy sql_RIENG_web_v103_dao_ham_trung.sql, cần file dig3d.js) + [24/12 · v102] ✨ Trận pet mới: sân đấu 3D, cắt cảnh tuyệt chiêu, kỹ xảo theo hệ (cần mine3d.js mới, không đổi SQL) + [24/12 · v101] 🐾 Cướp mỏ + Long Mạch: chỉ linh thú đánh nhau, chọn 4 thú, khắc hệ, không hòa (chạy sql_RIENG_web_v101_linh_mach.sql) + [v100] ⚡ Nút Cấu hình hiển thị (Tự động / Đẹp nhất / Cân bằng / Siêu mượt), sửa giật trên iPhone, không đổi SQL + [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v101_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261230a"; /* [30/12 · v136] 💾 CMS: tải bản sao toàn bộ database về máy (cần SQL v136) + mở web không tải trùng danh sách lớp + [29/12 · v135] ⚡ Phó Bản: lời mời, phòng mở, bắt đầu, hạ trùm báo tới máy bạn trong 1–2 giây (không cần SQL) + [29/12 · v134] 🔁 Phó Bản: "Đánh lại cùng đội này" gửi lời mời, bạn đồng ý mới vào (cần SQL v134) + [29/12 · v133] 🎯 Thần Thú: tự chọn con để săn, chuyển mảnh miễn phí 1 lần (cần SQL v133) + [29/12 · v132] 🎨 Khổng Tước Ngũ Sắc màu rực hơn (thay web3d.js) + [29/12 · v131] 🎨 Hình mới cho Khổng Tước Ngũ Sắc (thay web3d.js) + [29/12 · v130] 🎨 Hình mới cho Bạch Xà Tiên Tử và Phượng Hoàng Tái Sinh (thay web3d.js) + [29/12 · v129] 📝 Bài nộp Kiểm Tra Trên Lớp ra bảng riêng, thầy xem lại được bài các buổi cũ (cần SQL v129) + [29/12 · v128] 🗂️ Lưu cấu hình gọn: CMS gom thay đổi bấm Lưu mới gửi, ghép thay vì ghi đè, không đổi thì không tải lại (cần SQL v128) + [28/12 · v127] 🏮 Chợ Tiên (cần SQL v127, thêm market3d.js) + [28/12 · v126] 🖼️ Ảnh 3D hỏng thì tự tải lại, boss hiện bóng trong lúc chờ (không cần SQL, không có file ảnh mới) + [27/12 · v125] 🏛️ Bán Thần Đài, 🦊 5 dạng Cửu Vĩ Hồ mỗi dạng một tính cách (cần sql_RIENG_web_v125 và pet3d2.js mới) + [27/12 · v124] 🦊 Cửu Vĩ Hồ 5 dạng, 🔮 Linh Châu, 🌈 Hợp Nhất Bán Thần (cần sql_RIENG_web_v124 và pet3d2.js mới) + [27/12 · v123] 🏹 Săn 10 thú truyền thuyết mới, ♻️ Tái Sinh thay Truyền Công, 📖 Bộ sưu tập thú (cần sql_RIENG_web_v123 và file ảnh mới pet3d2.js) + [27/12 · v122] 🌌 Thần Thú: thần quang từng bậc, 👑 Phong Thần, 🏛️ Thần Điện, 🙏 Ban Phúc, danh hiệu sưu tầm (cần sql_RIENG_web_v122 và file ảnh mới aura3d.js) + [27/12 · v121] 🐾 Linh Thú: 🔄 Truyền Công (con mới lên bằng cấp con cũ), ✨ mốc hào quang cấp 75, 100, 150, 200 (cần sql_RIENG_web_v121) + [27/12 · v120] ⛰️ Linh Mạch: 👹 tướng địch chiếm mỏ trống, 💰 cướp khoáng hoặc 🚩 chiếm mỏ, bị chiếm chỉ nghỉ 30 phút, ⛺ Mỏ Phụ (cần sql_RIENG_web_v120) + [27/12 · v119] 🤖 Phó Bản: gọi trợ chiến Tam Quốc lấp chỗ trống, ⏰ Giờ Vàng 20–21 giờ, lời mời hiện nhanh hơn (20 giây), viết lại dòng kỹ năng thú đi cùng đội Tướng (cần sql_RIENG_web_v119) + [26/12 · v118] sửa khung màu lem sau tướng Tam Quốc và ô Tinh luyện quặng + [26/12 · v117] phòng đang tìm người cũng tự hiện, đưa lên đầu sảnh (cần SQL v117) + [26/12 · v116] lời mời Phó Bản tự hiện ở mọi tab (cần SQL v116) + [26/12 · v115] Phó Bản: Thân Thiết, Mảnh Thẻ, Đang rảnh, link rủ, Vào nhanh (cần SQL v115) + [26/12 · v114] Phó Bản: nút Nhận thua, đánh xong được vào trận khác, báo lỗi máy chủ rõ ràng (cần SQL v114) + [25/12 · v113] chỉ số riêng từng linh thú: Máu, Công, Thủ, Tốc (cần SQL v113) + [25/12 · v112b] hết nháy bảng Lực Chiến trên iPhone + [25/12 · v112] mục Linh Thú riêng + bảng Lực Chiến (cần SQL v112) + [25/12 · v111] Phó Bản tổ đội (cần SQL v111 + file pb3d.js) + [25/12 · v110] chạm mỏ là thấy vì sao được bảo vệ, tới mấy giờ (cần SQL v110) + [25/12 · v109] Yêu Vương mạnh hơn, nổi giận, quà đến muộn (cần SQL v109) + [25/12 · v108] kỹ năng Thần Thú ghi rõ số, so với thú truyền thuyết, nút Xem chiêu (KHÔNG đổi SQL) + [25/12 · v107] 25 thú truyền thuyết có chiêu riêng khi cướp mỏ / Long Mạch, luật chơi viết lại đầy đủ (chạy sql_RIENG_web_v107) + [25/12 · v106] 7 thú truyền thuyết mới (18 → 25), mỏ hoạt động và cướp được cả đêm (chạy sql_RIENG_web_v106, cần web3d.js mới) + [25/12 · v105] 5 Thần Thú mới, 🌠 Thức tỉnh, 💞 Cặp duyên, 🧩 Tàng Bảo Đồ, 👹 Yêu Vương, 📜 Công thức ẩn (chạy sql_RIENG_web_v105, cần god3d.js mới + god3d2.js) + [25/12 · v104] 🌌 Thượng Cổ Thần Thú + 🔥 Lò Luyện + 🏡 Động Phủ (chạy sql_RIENG_web_v104_than_thu.sql, cần file god3d.js) + [24/12 · v103] ⛏️ Đào Hầm + 🥚 Trứng Linh Thú trong tab Linh Mạch (chạy sql_RIENG_web_v103_dao_ham_trung.sql, cần file dig3d.js) + [24/12 · v102] ✨ Trận pet mới: sân đấu 3D, cắt cảnh tuyệt chiêu, kỹ xảo theo hệ (cần mine3d.js mới, không đổi SQL) + [24/12 · v101] 🐾 Cướp mỏ + Long Mạch: chỉ linh thú đánh nhau, chọn 4 thú, khắc hệ, không hòa (chạy sql_RIENG_web_v101_linh_mach.sql) + [v100] ⚡ Nút Cấu hình hiển thị (Tự động / Đẹp nhất / Cân bằng / Siêu mượt), sửa giật trên iPhone, không đổi SQL + [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v101_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -4787,6 +4801,7 @@ async function syncProgressFromServer() {
     sanitizeState(state);
     state.studentProgress[state.username] = captureCurrentProgress();
     captureServerBaseline_(); // FIX: chốt lại baseline Trúc/đạo cụ ngay sau khi nạp bản mới nhất từ server
+    _ownLoadAt_ = Date.now(); _ownLoadU_ = String(_syncUser_).toLowerCase();
   } else if (res && res.ok && res.found === false) {
     /* Server xác nhận rõ ràng: tài khoản này thật sự chưa có dữ liệu
        -> an toàn khi đẩy tiến trình local (mặc định) lên server. */
@@ -5588,7 +5603,25 @@ let _rosterLastFetch = 0;
    đã từng nhập ĐÚNG mật khẩu của state.currentClassName (action mới
    "get_class_members"), nhờ đó mỗi lớp chỉ thấy đúng thành viên của lớp
    mình. */
-async function refreshServerRoster() {
+/* [v136] Lúc mở web có 4-5 chỗ cùng gọi tải danh sách lớp trong vài giây. rosterSoft_(): đang tải thì chờ chung lượt đó, vừa tải
+   xong dưới 15 giây thì dùng lại. Chỉ dùng cho các chỗ lúc mở web/mở bảng xếp hạng. Sau cướp, tặng, cộng Trúc vẫn gọi bản đầy đủ. */
+let _rosterFor_ = null, _rosterFly_ = null, _bootSt_ = null, _ownLoadAt_ = 0, _ownLoadU_ = "";
+async function rosterSoft_() {
+  const c = state.currentClassName, f = _rosterFly_;
+  if (c && f && f.c === c) await f.p.catch(() => {});
+  const me = String(state.username || "").toLowerCase();
+  if (c && _rosterFor_ === c && c === state.currentClassName && Date.now() - _rosterLastFetch < 15000 && (!me || serverRoster.some(s => String(s.username).toLowerCase() === me))) { syncPeersFromRoster(); return serverRoster; }
+  return refreshServerRoster();
+}
+function refreshServerRoster() {
+  const o = { c: state.currentClassName };
+  o.p = refreshServerRoster0_();
+  _rosterFly_ = o;
+  const xong = () => { if (_rosterFly_ === o) _rosterFly_ = null; };
+  o.p.then(xong, xong);
+  return o.p;
+}
+async function refreshServerRoster0_() {
   const cName = state.currentClassName;
   if (!cName) {
     serverRoster = [];
@@ -5598,6 +5631,7 @@ async function refreshServerRoster() {
   if (res && res.ok && Array.isArray(res.students)) {
     serverRoster = res.students;
     _rosterLastFetch = Date.now();
+    _rosterFor_ = cName;
     syncPeersFromRoster();
   }
   return serverRoster;
@@ -5933,13 +5967,17 @@ function _resetSyncStamps_() {
 
 async function fetchSyncStamps_() {
   if (Date.now() < _syncStampsBackoffUntil_) return null;
+  const _t0 = Date.now(), _u0 = String(state.username || "").toLowerCase(), _c0 = state.currentClassName || "";
   try {
     const res = await callSupabaseRpc_("get_sync_stamps", {
       username: state.username,
       className: state.currentClassName || null
     });
     _egressRecord_("get_sync_stamps", res);
-    if (res && res.ok === true) return res;
+    if (res && res.ok === true) {
+      if (!_bootSt_ || _bootSt_.u !== _u0 || _bootSt_.c !== _c0) _bootSt_ = { u: _u0, c: _c0, t: _t0, roster: res.roster, progress: res.progress };
+      return res;
+    }
   } catch (e) { /* hàm chưa được tạo trên Supabase, hoặc lỗi mạng -> dùng cách poll cũ */ }
   _syncStampsBackoffUntil_ = Date.now() + SYNC_STAMPS_BACKOFF_MS_;
   return null;
@@ -5959,7 +5997,9 @@ async function pollLiveUpdates() {
   if (!state.username || String(state.username).toLowerCase() !== uKey) return;
 
   const forceFull = tick % FORCE_FULL_SYNC_EVERY_N_TICKS_ === 0;
-  const st = _syncStamps_;
+  const st = _syncStamps_, bs = _bootSt_;
+  if (bs && bs.roster && st.roster === null && bs.c === cKey && _rosterFor_ === cKey && _rosterLastFetch >= bs.t) { st.roster = bs.roster; st.rosterKey = cKey; }
+  if (bs && bs.progress && st.progress === null && bs.u === uKey && _ownLoadU_ === uKey && _ownLoadAt_ >= bs.t) { st.progress = bs.progress; st.progressKey = uKey; }
   const unchanged = (fresh, saved, savedKey, key) =>
     !!(stamps && fresh && !forceFull && saved === fresh && savedKey === key);
 
@@ -6851,7 +6891,7 @@ async function loginSuccess(user) {
   state.role = user.role || "student";
   switchToUserProgress(state.username);
   await syncProgressFromServer();
-  await refreshServerRoster();
+  await rosterSoft_();
   saveState();
   localStorage.setItem("zhVocabApp_current_user", JSON.stringify(user));
 
@@ -6936,7 +6976,7 @@ async function checkAutoSession() {
         document.getElementById("auth-overlay").style.display = "flex";
         return;
       }
-      await refreshServerRoster();
+      await rosterSoft_();
 
       syncOwnDisplayNameFromRoster();
 
@@ -7083,7 +7123,7 @@ async function enterClass(cName) {
   /* FIX: nạp lại danh sách thành viên NGAY cho đúng lớp vừa vào — nếu
      không, Bảng Xếp Hạng có thể tạm thời còn hiển thị danh sách của lớp
      trước đó cho tới lần poll kế tiếp. */
-  await refreshServerRoster();
+  await rosterSoft_();
   updateGamificationUI();
   renderActivityFeed(); renderStealFeed(); renderGiftFeed(); // FIX: đổi lớp -> hiện ngay Bảng Tin của lớp MỚI, không lẫn tin của lớp cũ
   updateClassTestNavVisibility();
@@ -13209,7 +13249,7 @@ function initLeaderboardView() {
   renderLeaderboardContent();
   /* Kéo ngay danh sách học viên mới nhất từ server khi mở Bảng Xếp Hạng,
      không cần chờ tới vòng poll định kỳ tiếp theo. */
-  refreshServerRoster().then(renderLeaderboardContent);
+  rosterSoft_().then(renderLeaderboardContent);
 
   document.getElementById("reset-leaderboard-btn")?.addEventListener("click", () => {
     if (confirm("Bạn có chắc chắn muốn reset Bảng Xếp Hạng của lớp này?")) {
@@ -13645,6 +13685,89 @@ function autoUnlockTeacherDashboard() {
   }
 }
 
+/* =========================================================
+   [v136] 💾 SAO LƯU TOÀN BỘ DATABASE VỀ MÁY
+   Gọi hàm backup_p (chỉ đọc) lấy từng phần nhỏ, mỗi phần có mã kiểm tra sha256, sai là tải lại. Phần dữ liệu giữ nguyên
+   dạng CHUỖI đúng như máy chủ gửi, không đọc rồi ghi lại, để số lớn không bị lệch. Kèm luôn chương trình khôi phục trong file.
+   ========================================================= */
+const BK_PY_ = "# Doi file sao luu thanh file SQL de dung lai database tren mot project Supabase TRONG.\n# Cach dung: python3 khoi_phuc.py saoluu.json.gz ra.sql   roi   psql \"<connection string>\" -v ON_ERROR_STOP=1 -1 -f ra.sql\nimport sys, json, gzip, hashlib\nraw = open(sys.argv[1], 'rb').read()\nd = json.loads(gzip.decompress(raw) if raw[:2] == b'\\x1f\\x8b' else raw)\ni = lambda s: '\"' + s.replace('\"', '\"\"') + '\"'\nq = lambda s: \"'\" + s.replace(\"'\", \"''\") + \"'\"\ndef ok(p):\n    if hashlib.sha256(p['x'].encode()).hexdigest() != p['sha']: raise SystemExit('File bi hong')\n    return json.loads(p['x'])\nS = ok(d['schema']); F = [f for p in d['funcs'] for f in ok(p)]\no = ['set check_function_bodies = off;', 'set standard_conforming_strings = on;']\nfor e in S.get('ext') or []:\n    if e != 'plpgsql': o.append('do $$ begin create extension if not exists %s; exception when others then raise notice %s; end $$;' % (i(e), q('bo qua ' + e)))\nfor e in S.get('enum') or []: o.append('create type public.%s as enum (%s);' % (i(e['n']), ', '.join(map(q, e['v']))))\nident = {c for t, C in S['cols'].items() for c in [t + '.' + x['n'] for x in C if x['id']]}\nfor s in S.get('seq') or []:\n    if s['own'] not in ident: o.append('create sequence if not exists public.%s;' % i(s['n']))\nfor t, C in S['cols'].items():\n    o.append('create table public.%s (%s);' % (i(t), ', '.join('%s %s%s%s' % (i(c['n']), c['t'], ' not null' if c['nn'] else '', ' generated %s as identity' % ('always' if c['id'] == 'a' else 'by default') if c['id'] else ' generated always as (%s) stored' % c['d'] if c['g'] else '') for c in C)))\nfor f in F: o.append(f['d'].rstrip().rstrip(';') + ';')\nfor t, C in S['cols'].items():\n    for c in C:\n        if c['d'] and not c['g']: o.append('alter table public.%s alter column %s set default %s;' % (i(t), i(c['n']), c['d']))\nfor t, T in d['tables'].items():\n    C = ', '.join(i(c['n']) for c in S['cols'][t] if not c['g'])\n    for p in T['parts']:\n        ok(p); o.append('insert into public.%s (%s) overriding system value select %s from jsonb_populate_recordset(null::public.%s, %s::jsonb);' % (i(t), C, C, i(t), q(p['x'])))\nfor c in S.get('cons') or []: o.append('alter table public.%s add constraint %s %s;' % (i(c['t']), i(c['n']), c['d']))\nfor x in S.get('idx') or []: o.append(x + ';')\nfor x in S.get('view') or []: o.append('create view public.%s as %s' % (i(x['n']), x['d']))\nfor x in S.get('trg') or []: o.append(x + ';')\nfor s in S.get('seq') or []:\n    if s['v'] is not None:\n        n = \"'public.%s'\" % i(s['n']) if s['own'] not in ident else 'pg_get_serial_sequence(%s, %s)' % (q('public.' + i(s['own'].split('.')[0])), q(s['own'].split('.')[1]))\n        o.append('select setval(%s::regclass, %d);' % (n, s['v']))\no.append(\"do $$ begin if exists (select 1 from pg_roles where rolname = 'anon') then\")\nhave = {(a['t'], a['r'], a['p']) for a in S.get('tacl') or []}\nfor t in S['cols']:\n    for r in ('anon', 'authenticated'):\n        o.append('revoke all on public.%s from public, %s;' % (i(t), r)); P = [p for p in ('SELECT', 'INSERT', 'UPDATE', 'DELETE') if (t, r, p) in have]\n        if P: o.append('grant %s on public.%s to %s;' % (', '.join(P), i(t), r))\nfor f in F: o.append(('grant execute on function %s to anon, authenticated;' if f['a'] else 'revoke execute on function %s from public, anon, authenticated;') % f['s'])\no.append('end if; end $$;')\nfor t in S.get('rls') or []: o.append('alter table public.%s enable row level security;' % i(t))\nfor p in S.get('pol') or []:\n    ro = p['roles'] if isinstance(p['roles'], list) else p['roles'].strip('{}').split(',')\n    o.append('create policy %s on public.%s as %s for %s to %s%s%s;' % (i(p['policyname']), i(p['tablename']), p['permissive'], p['cmd'], ', '.join(ro), ' using (%s)' % p['qual'] if p['qual'] else '', ' with check (%s)' % p['with_check'] if p['with_check'] else ''))\nopen(sys.argv[2], 'w', encoding='utf-8').write('\\n'.join(o) + \"\\nnotify pgrst, 'reload schema';\\n\")\nprint('Xong:', len(d['tables']), 'bang,', sum(p['n'] for T in d['tables'].values() for p in T['parts']), 'dong,', len(F), 'ham')\n";
+function bkLast_() {
+  const e = document.getElementById("bk-last"); if (!e) return;
+  let t = 0; try { t = +localStorage.getItem("bk_last") || 0; } catch (x) {}
+  const d = Math.floor((Date.now() - t) / 864e5), ok = t && d < 7;
+  e.style.background = ok ? "#dff5e6" : "#ffefc9"; e.style.color = ok ? "#14532d" : "#7a4a00";
+  e.textContent = !t ? "⚠️ Máy này chưa tải bản sao nào." : (ok ? "✅ " : "⚠️ ") + "Bản sao gần nhất trên máy này: " + (d ? d + " ngày trước" : "hôm nay") + (ok ? "." : ", nên tải bản mới.");
+}
+async function bkRun_(code, tien) {
+  const pw = (() => { const a = getLocalAccounts(), x = a[String(state.username || "").toLowerCase()] || a[state.username]; return (x && x.password) || ""; })();
+  const goi = async (act, table, after, n) => {
+    const r = await supabaseClient.rpc("backup_p", { p_username: state.username, p_password: pw, p_code: code, p_act: act, p_table: table || null, p_after: after || null, p_n: n || 200 });
+    if (r.error) throw r.error;
+    if (!r.data || !r.data.ok) { const e = new Error((r.data && r.data.error) || "bad"); e.stop = true; throw e; }
+    if (r.data.sha && window.crypto && crypto.subtle) {
+      const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(r.data.x)))).map(b => b.toString(16).padStart(2, "0")).join("");
+      if (h !== r.data.sha) throw new Error("sha");
+    }
+    return r.data;
+  };
+  /* lỗi mạng hoặc phần quá nặng: thử lại, mỗi lần xin ít dòng hơn */
+  const chac = async (act, table, after, n) => {
+    for (let i = 0; ; i++) {
+      try { return await goi(act, table, after, Math.max(1, Math.ceil(n / Math.pow(3, i)))); }
+      catch (e) { if (e.stop || i >= 4) throw e; await new Promise(r => setTimeout(r, 700 * (i + 1))); }
+    }
+  };
+  const L = await chac("list", null, null, 1), out = { app: "thaymarcus-saoluu", v: 1, at: L.at, build: APP_BUILD_ID,
+    huong_dan: "Bản sao toàn bộ database lớp từ vựng. File có mật khẩu của học sinh, không gửi cho người khác. Khôi phục: lưu mục khoi_phuc_py thành khoi_phuc.py, chạy python3 khoi_phuc.py <file này> ra.sql, rồi chạy ra.sql bằng psql trên một project Supabase TRỐNG.",
+    khoi_phuc_py: BK_PY_, tables: {}, funcs: [] };
+  const tong = L.tables.reduce((s, t) => s + t.n, 0) || 1; let xong = 0, lech = [];
+  tien(1, "Đang lấy khung database...");
+  const S = await chac("schema", null, null, 1); out.schema = { x: S.x, sha: S.sha };
+  for (let af = null; ;) { const r = await chac("funcs", null, af, 80); if (!r.n) break; out.funcs.push({ x: r.x, sha: r.sha, n: r.n }); af = r.after; }
+  for (const t of L.tables) {
+    const parts = []; let af = null, co = 0; const n = Math.max(1, Math.min(2000, Math.floor(300000 / Math.max(60, t.b / Math.max(1, t.n)))));
+    if (t.n) for (; ;) {
+      const r = await chac("rows", t.t, af, n); if (!r.n) break;
+      parts.push({ x: r.x, sha: r.sha, n: r.n }); co += r.n; af = r.after; xong += r.n;
+      tien(3 + 94 * Math.min(1, xong / tong), "Đang tải " + xong.toLocaleString("vi-VN") + "/" + tong.toLocaleString("vi-VN") + " dòng...");
+      if (co >= t.n && r.n < n) break;
+    }
+    if (co < t.n - Math.max(5, t.n * 0.02)) lech.push(t.t);
+    out.tables[t.t] = { parts: parts };
+  }
+  if (lech.length) throw new Error("thieu:" + lech.join(", "));
+  tien(98, "Đang đóng gói...");
+  let blob = new Blob([JSON.stringify(out)], { type: "application/json" }), duoi = ".json";
+  if (typeof CompressionStream === "function") { blob = await new Response(blob.stream().pipeThrough(new CompressionStream("gzip"))).blob(); duoi = ".json.gz"; }
+  const d = new Date(), z = x => String(x).padStart(2, "0"), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "saoluu_web_tu_vung_" + d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + duoi;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  goi("done").catch(() => {});
+  return { rows: xong, tables: L.tables.length, size: blob.size, name: a.download };
+}
+function bkInit_() {
+  const go = document.getElementById("bk-go"), inp = document.getElementById("bk-code"), msg = document.getElementById("bk-msg"), bar = document.getElementById("bk-bar");
+  if (!go) return;
+  try { inp.value = localStorage.getItem("bk_code") || ""; } catch (e) {}
+  bkLast_();
+  go.addEventListener("click", async () => {
+    const code = inp.value.replace(/\s/g, "").toUpperCase();
+    if (!code) { msg.textContent = "Thầy dán mã sao lưu vào ô trước nhé. Mã hiện ở kết quả khi chạy file SQL v136."; inp.focus(); return; }
+    go.disabled = true; bar.style.display = "block"; bar.firstChild.style.width = "0"; msg.textContent = "Đang kết nối...";
+    try {
+      const r = await bkRun_(code, (p, t) => { bar.firstChild.style.width = p + "%"; msg.textContent = t + " Đừng đóng trang nhé."; });
+      try { localStorage.setItem("bk_code", code); localStorage.setItem("bk_last", String(Date.now())); } catch (e) {}
+      bar.firstChild.style.width = "100%"; bkLast_();
+      msg.textContent = "✅ Xong: " + r.rows.toLocaleString("vi-VN") + " dòng, " + r.tables + " bảng, file " + (r.size / 1048576).toFixed(1).replace(".", ",") + " MB. File " + r.name + " nằm trong thư mục Tải xuống. Thầy chép thêm một bản lên Google Drive, đừng gửi cho người khác vì trong file có mật khẩu của học sinh.";
+    } catch (e) {
+      const m = String((e && e.message) || e);
+      bar.style.display = "none";
+      msg.textContent = "⚠️ " + (m === "bad_auth" ? "Web đang đăng nhập tài khoản không được phép sao lưu. Thầy đăng nhập đúng tài khoản của thầy rồi thử lại." : m === "bad_code" ? "Mã sao lưu chưa đúng. Thầy chạy lại file SQL v136 để xem mã." : m === "locked" ? "Nhập sai mã quá nhiều lần, thầy đợi 1 giờ rồi thử lại." : /backup_p|schema cache/i.test(m) ? "Supabase chưa có phần sao lưu. Thầy chạy file SQL v136 trước nhé." : m.indexOf("thieu:") === 0 ? "Bản tải bị thiếu dòng ở bảng " + m.slice(6) + " nên chưa lưu file. Thầy bấm tải lại." : "Tải bị lỗi giữa chừng nên chưa lưu file. Thầy kiểm tra mạng rồi bấm tải lại. (" + m.slice(0, 80) + ")");
+    }
+    go.disabled = false;
+  });
+}
+
 function initTeacherCMSHandlers() {
   document.getElementById("teacher-login-btn")?.addEventListener("click", () => {
     const p = document.getElementById("teacher-password-input").value;
@@ -13660,6 +13783,7 @@ function initTeacherCMSHandlers() {
     document.getElementById("teacher-auth-box").style.display = "block";
   });
 
+  bkInit_();
   /* JSON Backup Export & Import */
   document.getElementById("backup-export-btn")?.addEventListener("click", () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
